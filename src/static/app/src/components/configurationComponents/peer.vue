@@ -7,6 +7,7 @@ import LocaleText from "@/components/text/localeText.vue";
 import {DashboardConfigurationStore} from "@/stores/DashboardConfigurationStore.js";
 import {GetLocale} from "@/utilities/locale.js";
 import PeerTagBadge from "@/components/configurationComponents/peerTagBadge.vue";
+import {WireguardConfigurationsStore} from "@/stores/WireguardConfigurationsStore.js";
 
 export default {
 	name: "peer",
@@ -28,12 +29,17 @@ export default {
 		const target = ref(null);
 		const subMenuOpened = ref(false)
 		const dashboardStore = DashboardConfigurationStore()
+		const wgStore = WireguardConfigurationsStore()
 		onClickOutside(target, event => {
 			subMenuOpened.value = false;
 		});
-		return {target, subMenuOpened, dashboardStore}
+		return {target, subMenuOpened, dashboardStore, wgStore}
 	},
 	computed: {
+		securityAlerts(){
+			const s = this.wgStore.SecuritySummary?.peers?.[this.$route.params.id]
+			return s ? (s[this.Peer.id] || 0) : 0
+		},
 		neverConnected(){
 			const h = this.Peer.latest_handshake
 			return !h || h === 'No Handshake' || h === 'N/A'
@@ -90,6 +96,12 @@ export default {
 					<i class="bi bi-phone me-1 text-muted"></i>
 					{{Peer.name ? Peer.name : GetLocale('Untitled Peer')}}
 				</h6>
+				<RouterLink v-if="securityAlerts > 0"
+				            :to="{path: '/security', query: {config: $route.params.id, peer: Peer.id, name: Peer.name}}"
+				            class="badge rounded-pill text-bg-danger text-decoration-none"
+				            title="Hay alertas de seguridad sin revisar para este dispositivo">
+					<i class="bi bi-shield-exclamation me-1"></i>{{ securityAlerts }} {{ securityAlerts === 1 ? 'alerta' : 'alertas' }}
+				</RouterLink>
 				<PeerTagBadge :BackgroundColor="group.BackgroundColor" :GroupName="group.GroupName" :Icon="'bi-' + group.Icon"
 					v-for="group in Object.values(ConfigurationInfo.Info.PeerGroups).filter(x => x.Peers.includes(Peer.id))"
 				></PeerTagBadge>
@@ -105,6 +117,11 @@ export default {
 				<button v-if="!Peer.restricted" class="btn btn-sm btn-outline-secondary rounded-3" @click="$emit('details')">
 					<i class="bi bi-graph-up me-1"></i> Detalles
 				</button>
+				<RouterLink class="btn btn-sm btn-outline-secondary rounded-3"
+				            :to="{path: '/security', query: {config: $route.params.id, peer: Peer.id, name: Peer.name}}"
+				            title="Desde qué lugares e IPs se conectó este dispositivo">
+					<i class="bi bi-geo-alt"></i>
+				</RouterLink>
 				<div class="ms-auto px-2 rounded-3 subMenuBtn position-relative"
 				     :class="{active: this.subMenuOpened}"
 				     title="Más opciones"

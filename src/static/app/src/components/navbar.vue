@@ -49,8 +49,15 @@ export default {
 				console.log(`Failed to get update: ${res.message}`)
 			}
 		})
+		const loadSecurity = () => fetchGet("/api/security/summary", {}, (res) => {
+			if (res.status && res.data) this.wireguardConfigurationsStore.SecuritySummary = res.data
+		})
+		loadSecurity()
 		this.wireguardConfigurationsStore.ConfigurationListInterval = setInterval(() => {
-			if (document.visibilityState === 'visible') this.wireguardConfigurationsStore.getConfigurations()
+			if (document.visibilityState === 'visible') {
+				this.wireguardConfigurationsStore.getConfigurations()
+				loadSecurity()
+			}
 		}, 10000)
 	}
 }
@@ -106,6 +113,20 @@ export default {
 						<RouterLink class="nav-link rounded-3" to="/clients" active-class="active"
 						            title="Cuentas para que cada persona descargue sus dispositivos desde un portal">
 							<i class="bi bi-person-badge me-2"></i>Portal de usuarios
+						</RouterLink>
+					</li>
+				</ul>
+				<h6 class="sidebar-heading px-3 mt-3 mb-1 text-muted small text-uppercase">
+					<i class="bi bi-shield me-1"></i>Seguridad
+				</h6>
+				<ul class="nav flex-column px-2 gap-1">
+					<li class="nav-item">
+						<RouterLink class="nav-link rounded-3 d-flex align-items-center" to="/security" active-class="active"
+						            title="Detecta accesos compartidos o usados desde lugares raros">
+							<i class="bi bi-shield-exclamation me-2"></i>Alertas
+							<span class="badge rounded-pill text-bg-danger ms-auto" v-if="wireguardConfigurationsStore.SecuritySummary.total > 0">
+								{{ wireguardConfigurationsStore.SecuritySummary.total }}
+							</span>
 						</RouterLink>
 					</li>
 				</ul>

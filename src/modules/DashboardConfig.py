@@ -96,6 +96,12 @@ class DashboardConfig:
                 "enabled": "false",
                 "interval_hours": "24",
                 "keep": "7"
+            },
+            "Security": {
+                "abuse_detection": "true",
+                "abuse_action": "alert",
+                "allowed_countries": "",
+                "simultaneous_window_min": "10"
             }
         }
 

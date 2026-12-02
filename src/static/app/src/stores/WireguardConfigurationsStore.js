@@ -6,6 +6,7 @@ import {fromString} from "css-color-converter";
 
 export const WireguardConfigurationsStore = defineStore('WireguardConfigurationsStore', {
 	state: () => ({
+		SecuritySummary: {total: 0, peers: {}},
 		Configurations: [],
         ConfigurationLoaded: false,
 		searchString: "",

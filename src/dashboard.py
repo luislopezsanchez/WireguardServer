@@ -43,6 +43,7 @@ from modules.DashboardPlugins import DashboardPlugins
 from modules.DashboardWebHooks import DashboardWebHooks
 from modules.NewConfigurationTemplates import NewConfigurationTemplates
 from modules.Telegram import Telegram
+from modules.AbuseDetector import AbuseDetector
 
 class CustomJsonEncoder(DefaultJSONProvider):
     def __init__(self, app):
@@ -249,6 +250,8 @@ def startThreads():
     backupThread.start()
     statusThread = threading.Thread(target=systemStatusBackgroundThread, daemon=True)
     statusThread.start()
+    abuseThread = threading.Thread(target=abuseDetectorBackgroundThread, daemon=True)
+    abuseThread.start()
 
 dictConfig({
     'version': 1,
@@ -282,6 +285,22 @@ with app.app_context():
     DashboardClients: DashboardClients = DashboardClients(WireguardConfigurations)
     AdminOIDC = DashboardOIDC("Admin")
     app.register_blueprint(createClientBlueprint(WireguardConfigurations, DashboardConfig, DashboardClients))
+
+    def _abuseRestrict(config, peer):
+        with app.app_context():
+            c = WireguardConfigurations.get(config)
+            if c is None:
+                return False, "Red no encontrada"
+            return c.restrictPeers([peer])
+
+    def _abusePeerName(config, peer):
+        c = WireguardConfigurations.get(config)
+        if c is None:
+            return None
+        found, p = c.searchPeer(peer)
+        return p.name if found and p.name else None
+
+    SecurityDetector = AbuseDetector(DashboardConfig, TelegramNotifier, _abuseRestrict, _abusePeerName, app.logger)
 
 _, APP_PREFIX = DashboardConfig.GetConfig("Server", "app_prefix")
 cors = CORS(app, resources={rf"{APP_PREFIX}/api/*": {
@@ -1777,6 +1796,64 @@ _systemStatusCache = {"data": None}
 
 def _buildSystemStatusSnapshot():
     return json.loads(app.json.dumps(SystemStatus))
+
+
+def abuseDetectorBackgroundThread():
+    time.sleep(15)
+    app.logger.info("Background Thread (Detector de uso indebido) Started")
+    while True:
+        try:
+            SecurityDetector.poll()
+        except Exception as e:
+            app.logger.error(f"Abuse detector error: {e}")
+        time.sleep(10)
+
+
+'''
+Seguridad: detector de uso indebido
+'''
+@app.get(f'{APP_PREFIX}/api/security/alerts')
+def API_Security_Alerts():
+    a = request.args
+    return ResponseObject(data=SecurityDetector.list_alerts(
+        limit=a.get('limit', 200), only_open=a.get('open') == '1',
+        config=a.get('config') or None, peer=a.get('peer') or None))
+
+@app.get(f'{APP_PREFIX}/api/security/summary')
+def API_Security_Summary():
+    return ResponseObject(data=SecurityDetector.summary())
+
+@app.post(f'{APP_PREFIX}/api/security/acknowledge')
+def API_Security_Acknowledge():
+    data = request.get_json() or {}
+    SecurityDetector.acknowledge(data.get('id'), bool(data.get('all')))
+    return ResponseObject(True)
+
+@app.get(f'{APP_PREFIX}/api/security/locations')
+def API_Security_Locations():
+    config, peer = request.args.get('config'), request.args.get('peer')
+    if not config or not peer:
+        return ResponseObject(False, "Faltan datos")
+    return ResponseObject(data=SecurityDetector.locations(config, peer))
+
+@app.get(f'{APP_PREFIX}/api/security/blocked')
+def API_Security_Blocked():
+    out = []
+    for name, c in WireguardConfigurations.items():
+        try:
+            for p in c.getRestrictedPeersList():
+                out.append({"config": name, "peer": p.id, "name": p.name})
+        except Exception:
+            pass
+    return ResponseObject(data=out)
+
+@app.post(f'{APP_PREFIX}/api/security/forget')
+def API_Security_Forget():
+    data = request.get_json() or {}
+    if not data.get('config') or not data.get('peer'):
+        return ResponseObject(False, "Faltan datos")
+    SecurityDetector.forget_peer(data['config'], data['peer'])
+    return ResponseObject(True)
 
 
 def systemStatusBackgroundThread():

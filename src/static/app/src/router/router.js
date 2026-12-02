@@ -106,6 +106,14 @@ const router = createRouter({
 					}
 				},
 				{
+					name: "Security",
+					path: 'security',
+					component: () => import("@/views/security.vue"),
+					meta: {
+						title: "Alertas de seguridad"
+					}
+				},
+				{
 					name: "Clients",
 					path: 'clients',
 					component: () => import("@/views/clients.vue"),
