@@ -40,6 +40,11 @@
         "lang_name_localized": "Español (España)"
     },
     {
+        "lang_id": "es-419",
+        "lang_name": "Spanish (Latin America)",
+        "lang_name_localized": "Español (Latinoamérica)"
+    },
+    {
         "lang_id": "fa-IR",
         "lang_name": "Persian (Iran)",
         "lang_name_localized": "فارسی (ایران)"

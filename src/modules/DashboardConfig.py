@@ -78,6 +78,11 @@ class DashboardConfig:
                 "admin_enable": "false",
                 "client_enable": "false"
             },
+            "Telegram": {
+                "enabled": "false",
+                "bot_token": "",
+                "chat_id": ""
+            },
             "Clients": {
                 "enable": "true",
                 "sign_up": "true"

@@ -4,8 +4,8 @@
     "display": "fullscreen",
     "scope": "/",
     "start_url": "/",
-    "name": "WGDashboard",
-    "short_name": "WGDashboard",
+    "name": "WireguardServer",
+    "short_name": "WireguardServer",
     "screenshots": [
         {
             "src": "https://wgdashboard-resources.tor1.cdn.digitaloceanspaces.com/Documentation%20Images/sign-in.png",

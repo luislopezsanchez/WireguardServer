@@ -42,6 +42,7 @@ from modules.DashboardClients import DashboardClients
 from modules.DashboardPlugins import DashboardPlugins
 from modules.DashboardWebHooks import DashboardWebHooks
 from modules.NewConfigurationTemplates import NewConfigurationTemplates
+from modules.Telegram import Telegram
 
 class CustomJsonEncoder(DefaultJSONProvider):
     def __init__(self, app):
@@ -218,6 +219,7 @@ with app.app_context():
     SystemStatus = SystemStatus()
     DashboardConfig = DashboardConfig()
     EmailSender = EmailSender(DashboardConfig)
+    TelegramNotifier = Telegram(DashboardConfig)
     AllPeerShareLinks: PeerShareLinks = PeerShareLinks(DashboardConfig, WireguardConfigurations)
     AllPeerJobs: PeerJobs = PeerJobs(DashboardConfig, WireguardConfigurations, AllPeerShareLinks)
     DashboardLogger: DashboardLogger = DashboardLogger()
@@ -350,9 +352,51 @@ def API_OIDC_Authenticate():
     return resp
     
 
+# Rate limiting for login attempts (per source IP)
+_login_attempts: dict[str, list] = {}
+_login_lock = threading.Lock()
+LOGIN_MAX_ATTEMPTS = 5
+LOGIN_BLOCK_SECONDS = 900  # 15 minutes
+
+
+def _loginRateLimited(ip: str) -> int:
+    """Return remaining block seconds, or 0 if not blocked."""
+    with _login_lock:
+        rec = _login_attempts.get(ip)
+        if rec is None:
+            return 0
+        count, first = rec
+        elapsed = time.time() - first
+        if count >= LOGIN_MAX_ATTEMPTS and elapsed < LOGIN_BLOCK_SECONDS:
+            return int(LOGIN_BLOCK_SECONDS - elapsed)
+        if elapsed >= LOGIN_BLOCK_SECONDS:
+            _login_attempts.pop(ip, None)
+        return 0
+
+
+def _loginRecordFailure(ip: str):
+    with _login_lock:
+        rec = _login_attempts.get(ip)
+        if rec is None:
+            _login_attempts[ip] = [1, time.time()]
+        else:
+            rec[0] += 1
+
+
+def _loginClear(ip: str):
+    with _login_lock:
+        _login_attempts.pop(ip, None)
+
+
 @app.post(f'{APP_PREFIX}/api/authenticate')
 def API_AuthenticateLogin():
     data = request.get_json()
+    ip = str(request.remote_addr)
+    remaining = _loginRateLimited(ip)
+    if remaining > 0:
+        DashboardLogger.log(str(request.url), ip, Message="Login blocked by rate limit")
+        TelegramNotifier.notify("Login bloqueado por reintentos", IP=ip, Bloqueo=f"{remaining // 60} min")
+        return ResponseObject(False, f"Too many failed attempts. Try again in {remaining // 60} min.")
     if not DashboardConfig.GetConfig("Server", "auth_req")[1]:
         return ResponseObject(True, DashboardConfig.GetConfig("Other", "welcome_session")[1])
     
@@ -385,8 +429,10 @@ def API_AuthenticateLogin():
         resp = ResponseObject(True, DashboardConfig.GetConfig("Other", "welcome_session")[1])
         resp.set_cookie("authToken", authToken)
         session.permanent = True
+        _loginClear(ip)
         DashboardLogger.log(str(request.url), str(request.remote_addr), Message=f"Login success: {data['username']}")
         return resp
+    _loginRecordFailure(ip)
     DashboardLogger.log(str(request.url), str(request.remote_addr), Message=f"Login failed: {data['username']}")
     if totpEnabled:
         return ResponseObject(False, "Sorry, your username, password or OTP is incorrect.")
@@ -858,6 +904,8 @@ def API_restrictPeers(configName: str) -> ResponseObject:
             return ResponseObject(False, "Please specify one or more peers")
         configuration = WireguardConfigurations.get(configName)
         status, msg = configuration.restrictPeers(peers)
+        if status:
+            TelegramNotifier.notify("Peer(s) restringido(s)", Configuración=configName, Peers=", ".join(peers))
         return ResponseObject(status, msg)
     return ResponseObject(False, "Configuration does not exist", status_code=404)
 
@@ -925,6 +973,8 @@ def API_allowAccessPeers(configName: str) -> ResponseObject:
             return ResponseObject(False, "Please specify one or more peers")
         configuration = WireguardConfigurations.get(configName)
         status, msg = configuration.allowAccessPeers(peers)
+        if status:
+            TelegramNotifier.notify("Peer(s) habilitado(s)", Configuración=configName, Peers=", ".join(peers))
         return ResponseObject(status, msg)
     return ResponseObject(False, "Configuration does not exist")
 
