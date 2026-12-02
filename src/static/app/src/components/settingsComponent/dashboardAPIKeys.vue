@@ -90,7 +90,7 @@ export default {
 			<div class="card" style="height: 300px" v-if="this.apiKeys.length === 0">
 				<div class="card-body d-flex text-muted">
 						<span class="m-auto">
-							<LocaleText t="No WGDashboard API Key"></LocaleText>
+							<LocaleText t="No WireguardServer API Key"></LocaleText>
 						</span>
 				</div>
 			</div>

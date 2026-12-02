@@ -47,7 +47,7 @@ onMounted(() => {
 										</span>
 									</div>
 									<small class="text-muted">
-										<LocaleText t="Join our Discord server for quick help or chat about WGDashboard!"></LocaleText>
+										<LocaleText t="Join our Discord server for quick help or chat about WireguardServer!"></LocaleText>
 									</small>
 								</div>
 							</div>

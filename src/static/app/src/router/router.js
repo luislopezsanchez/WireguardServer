@@ -43,11 +43,11 @@ const router = createRouter({
 					component: () => import('@/views/settings.vue'),
                     children: [
                         {
-                            name: "WGDashboard Settings",
+                            name: "WireguardServer Settings",
                             path: "",
                             component: () => import("@/components/settingsComponent/wgdashboardSettings.vue"),
                             meta: {
-                                title: "WGDashboard Settings"
+                                title: "WireguardServer Settings"
                             }
                         },
                         {
@@ -162,7 +162,7 @@ const router = createRouter({
 			component: () => import("@/views/setup.vue"),
 			meta: {
 				requiresAuth: true,
-				title: "Welcome to WGDashboard",
+				title: "Welcome to WireguardServer",
 				hideTopNav: true
 			},
 		},
@@ -191,11 +191,11 @@ router.beforeEach(async (to, from, next) => {
 	const dashboardConfigurationStore = DashboardConfigurationStore();
 
 	if (to.meta.title){
-		document.title = to.meta.title + " | WGDashboard";
+		document.title = to.meta.title + " | WireguardServer";
 	}else if(to.params.id){
-		document.title = to.params.id + " | WGDashboard";
+		document.title = to.params.id + " | WireguardServer";
 	}else{
-		document.title = "WGDashboard"
+		document.title = "WireguardServer"
 	}
 	dashboardConfigurationStore.ShowNavBar = false;
 	document.querySelector(".loadingBar").classList.remove("loadingDone")
@@ -212,7 +212,7 @@ router.beforeEach(async (to, from, next) => {
 			}else{
 				dashboardConfigurationStore.Redirect = to;
 				next("/signin")
-				dashboardConfigurationStore.newMessage("WGDashboard", "Sign in session ended, please sign in again", "warning")
+				dashboardConfigurationStore.newMessage("WireguardServer", "Sign in session ended, please sign in again", "warning")
 			}
 		}else{
 			await dashboardConfigurationStore.getConfiguration()

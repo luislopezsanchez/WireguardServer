@@ -54,7 +54,7 @@ export default {
 					this.data.allowed_ips.push(ipaddress);
 				}else{
 					this.allowedIpFormatError = true;
-					this.dashboardStore.newMessage('WGDashboard', 
+					this.dashboardStore.newMessage('WireguardServer', 
 						`This Allowed IP address is invalid: ${ipaddress}`, 'danger')
 					return false;
 				}

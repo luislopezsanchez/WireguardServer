@@ -192,11 +192,61 @@ def InitWireguardConfigurationsList(startup: bool = False):
                 except WireguardConfiguration.InvalidConfigurationFileException as e:
                     app.logger.error(f"{i} have an invalid configuration file.")
 
+def _runBackup(keep: int):
+    """Create a tar.gz backup of the WireGuard config dir; return path or None."""
+    import tarfile
+    wg_path = DashboardConfig.GetConfig("Server", "wg_conf_path")[1]
+    if not os.path.isdir(wg_path):
+        return None
+    # Use the real (persistent) config dir so backups survive container recreation
+    ini_real = os.path.realpath(DashboardConfig.ConfigurationFilePath)
+    backup_dir = os.path.join(os.path.dirname(ini_real), "backups")
+    os.makedirs(backup_dir, exist_ok=True)
+    ts = datetime.now().strftime("%Y%m%d-%H%M%S")
+    out_path = os.path.join(backup_dir, f"wireguard-{ts}.tar.gz")
+    with tarfile.open(out_path, "w:gz") as tar:
+        tar.add(wg_path, arcname=os.path.basename(wg_path))
+    backups = sorted([f for f in os.listdir(backup_dir) if f.startswith("wireguard-") and f.endswith(".tar.gz")])
+    while len(backups) > keep:
+        old = backups.pop(0)
+        os.remove(os.path.join(backup_dir, old))
+    return out_path
+
+
+def backupBackgroundThread():
+    app.logger.info("Background Thread #3 (Auto Backup) Started")
+    time.sleep(30)
+    while True:
+        try:
+            enabled = DashboardConfig.GetConfig("Backup", "enabled")[1]
+            if enabled:
+                try:
+                    interval = int(DashboardConfig.GetConfig("Backup", "interval_hours")[1] or "24")
+                except Exception:
+                    interval = 24
+                try:
+                    keep = int(DashboardConfig.GetConfig("Backup", "keep")[1] or "7")
+                except Exception:
+                    keep = 7
+                path = _runBackup(max(keep, 1))
+                if path:
+                    app.logger.info(f"[Backup] Created {path}")
+                    TelegramNotifier.notify("Backup automático creado", Archivo=os.path.basename(path))
+                time.sleep(max(interval, 1) * 3600)
+            else:
+                time.sleep(3600)
+        except Exception as e:
+            app.logger.error("Backup Thread Error", e)
+            time.sleep(3600)
+
+
 def startThreads():
     bgThread = threading.Thread(target=peerInformationBackgroundThread, daemon=True)
     bgThread.start()
     scheduleJobThread = threading.Thread(target=peerJobScheduleBackgroundThread, daemon=True)
     scheduleJobThread.start()
+    backupThread = threading.Thread(target=backupBackgroundThread, daemon=True)
+    backupThread.start()
 
 dictConfig({
     'version': 1,

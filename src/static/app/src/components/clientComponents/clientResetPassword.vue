@@ -38,9 +38,9 @@ const sendResetLink = async () => {
 			if (smtpReady){
 				let body = {
 					"Receiver": props.client.Email,
-					"Subject": "[WGDashboard | Client] Reset Password",
+					"Subject": "[WireguardServer | Client] Reset Password",
 					"Body":
-						`Hi${props.client.Name ? ' ' + props.client.Name: ''},\n\nWe received a request to reset the password for your account. You can reset your password by visiting the link below:\n\n${getUrl(token)}\n\nThis link will expire in 30 minutes for your security. If you didn’t request a password reset, you can safely ignore this email—your current password will remain unchanged.\n\nIf you need help, feel free to contact support.\n\nBest regards,\nWGDashboard`
+						`Hi${props.client.Name ? ' ' + props.client.Name: ''},\n\nWe received a request to reset the password for your account. You can reset your password by visiting the link below:\n\n${getUrl(token)}\n\nThis link will expire in 30 minutes for your security. If you didn’t request a password reset, you can safely ignore this email—your current password will remain unchanged.\n\nIf you need help, feel free to contact support.\n\nBest regards,\nWireguardServer`
 				}
 				await fetchPost('/api/email/send', body, (res) => {
 					if (res.status){

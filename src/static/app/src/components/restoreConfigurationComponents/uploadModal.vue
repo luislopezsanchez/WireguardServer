@@ -44,7 +44,7 @@ const resetInput = (t) => {
 watch(uploadFiles, () => {
 	if(uploadFiles.conf !== undefined && uploadFiles.sql !== undefined){
 		if (uploadFiles.conf.filename.replace('.conf', '') !== uploadFiles.sql.filename.replace('.sql', '')){
-			dashboardStore.newMessage("WGDashboard", 
+			dashboardStore.newMessage("WireguardServer", 
 				"Backup configuration filename not matching database filename", "danger")
 		}
 	}

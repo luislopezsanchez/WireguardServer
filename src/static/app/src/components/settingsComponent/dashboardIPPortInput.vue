@@ -100,7 +100,7 @@ export default {
 	<div
 		class="px-2 py-1 text-warning-emphasis bg-warning-subtle border border-warning-subtle rounded-2 d-inline-block mb-2 mt-2">
 		<small><i class="bi bi-exclamation-triangle-fill me-2"></i>
-			<LocaleText t="Manual restart of WGDashboard is needed to apply changes on IP Address and Listen Port"></LocaleText>
+			<LocaleText t="Manual restart of WireguardServer is needed to apply changes on IP Address and Listen Port"></LocaleText>
 		</small>
 	</div>
 </div>

@@ -50,7 +50,7 @@ export const fetchGet = async (url, params=undefined, callback=undefined) => {
 			if (!x.ok){
 				if (x.status !== 200){
 					if (x.status === 401){
-						store.newMessage("WGDashboard", "Sign in session ended, please sign in again", "warning")
+						store.newMessage("WireguardServer", "Sign in session ended, please sign in again", "warning")
 					}
 					throw new Error(x.statusText)
 				}
@@ -74,7 +74,7 @@ export const fetchPost = async (url, body, callback) => {
 		if (!x.ok){
 			if (x.status !== 200){
 				if (x.status === 401){
-					store.newMessage("WGDashboard", "Sign in session ended, please sign in again", "warning")
+					store.newMessage("WireguardServer", "Sign in session ended, please sign in again", "warning")
 				}
 				throw new Error(x.statusText)
 			}
@@ -97,7 +97,7 @@ export const fetchPut = async (url, body, callback) => {
 		if (!x.ok){
 			if (x.status !== 200){
 				if (x.status === 401){
-					store.newMessage("WGDashboard", "Sign in session ended, please sign in again", "warning")
+					store.newMessage("WireguardServer", "Sign in session ended, please sign in again", "warning")
 				}
 				throw new Error(x.statusText)
 			}
@@ -120,7 +120,7 @@ export const fetchDelete = async (url, body, callback) => {
 		if (!x.ok){
 			if (x.status !== 200){
 				if (x.status === 401){
-					store.newMessage("WGDashboard", "Sign in session ended, please sign in again", "warning")
+					store.newMessage("WireguardServer", "Sign in session ended, please sign in again", "warning")
 				}
 				throw new Error(x.statusText)
 			}

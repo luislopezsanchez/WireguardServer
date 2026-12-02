@@ -42,7 +42,7 @@ const sendTestEmail = async () => {
 	testing.value = true
 	await fetchPost("/api/email/send", {
 		Receiver: testEmailReceiver.value,
-		Subject: "WGDashboard Testing Email",
+		Subject: "WireguardServer Testing Email",
 		Body: "Test 1, 2, 3! Hello World :)"
 	}, (res) => {
 		if (res.status){

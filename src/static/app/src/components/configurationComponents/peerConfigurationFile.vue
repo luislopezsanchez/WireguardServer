@@ -40,7 +40,7 @@ const copy = async () => {
 				copied.value = false;
 			}, 3000)
 		}).catch(() => {
-			store.newMessage("WGDashboard","Failed to copy", "danger");
+			store.newMessage("WireguardServer","Failed to copy", "danger");
 		})
 	}else{
 		const ele = document.querySelector("#peerConfigurationFile");
@@ -52,7 +52,7 @@ const copy = async () => {
 				copied.value = false;
 			}, 3000)
 		} else {
-			store.newMessage("WGDashboard","Failed to copy", "danger");
+			store.newMessage("WireguardServer","Failed to copy", "danger");
 		}
 	}
 }

@@ -49,7 +49,7 @@ const rename = async () => {
 <div class="card rounded-3 flex-grow-1 bg-danger-subtle border-danger-subtle border shadow">
 	<div class="card-body">
 		<p>
-			<LocaleText t="To update this configuration's name, WGDashboard will execute the following operations:"></LocaleText>
+			<LocaleText t="To update this configuration's name, WireguardServer will execute the following operations:"></LocaleText>
 		</p>
 		<ol>
 			<li>

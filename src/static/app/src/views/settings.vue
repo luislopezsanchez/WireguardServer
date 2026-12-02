@@ -37,11 +37,11 @@ export default {
 	},
 	data(){
 		return{
-			activeTab: "WGDashboard",
+			activeTab: "WireguardServer",
 			tabs: [
 				{
 					id: "",
-					title: "WGDashboard Settings"
+					title: "WireguardServer Settings"
 				},
 				{
 					id: "peers_settings",

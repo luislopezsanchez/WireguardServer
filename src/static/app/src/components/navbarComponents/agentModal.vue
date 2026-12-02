@@ -43,7 +43,7 @@ const store = DashboardConfigurationStore()
 <!--			<div class="d-flex flex-column p-3 gap-2">-->
 <!--				<div class="d-flex w-100">-->
 <!--					<h5 class="mb-0">-->
-<!--						<LocaleText t="WGDashboard Help Bot"></LocaleText>-->
+<!--						<LocaleText t="WireguardServer Help Bot"></LocaleText>-->
 <!--					</h5>-->
 <!--					<div class="form-check form-switch ms-auto mb-0">-->
 <!--						<input class="form-check-input"-->
@@ -55,7 +55,7 @@ const store = DashboardConfigurationStore()
 <!--					</div>-->
 <!--				</div>-->
 <!--				<small class="text-muted" v-if="!store.HelpAgent.Enable">-->
-<!--					By using this service, you're agreed to send your messages to a Large Language Model (LLM) hosted on DigitalOcean. Your messages will not store on the server in any type of form, you can verify it on <a href="https://github.com/donaldzou/WGDashboard-Bot-Middleware" target="_blank">here</a>. For more information, please contact me through GitHub or email.-->
+<!--					By using this service, you're agreed to send your messages to a Large Language Model (LLM) hosted on DigitalOcean. Your messages will not store on the server in any type of form, you can verify it on <a href="https://github.com/donaldzou/WireguardServer-Bot-Middleware" target="_blank">here</a>. For more information, please contact me through GitHub or email.-->
 <!--				</small>-->
 <!--			</div>-->
 		</div>

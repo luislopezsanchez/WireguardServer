@@ -141,9 +141,9 @@ export default {
 					}
 				}
 				if (appliedFields > 0){
-					this.dashboardStore.newMessage("WGDashboard", `Parse successful! Updated ${appliedFields} field(s)`, "success")
+					this.dashboardStore.newMessage("WireguardServer", `Parse successful! Updated ${appliedFields} field(s)`, "success")
 				}else {
-					this.dashboardStore.newMessage("WGDashboard", `Parse failed`, "danger")
+					this.dashboardStore.newMessage("WireguardServer", `Parse failed`, "danger")
 				}
 			};
 			reader.readAsText(file);

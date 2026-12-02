@@ -43,7 +43,7 @@ export default {
 					anchorEl.href = jsonObjectUrl;
 					anchorEl.download = filename;
 					anchorEl.click();
-					this.dashboardStore.newMessage("WGDashboard", "Peer download started", "success")
+					this.dashboardStore.newMessage("WireguardServer", "Peer download started", "success")
 				}else{
 					this.dashboardStore.newMessage("Server", res.message, "danger")
 				}

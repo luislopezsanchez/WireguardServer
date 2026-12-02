@@ -42,7 +42,7 @@ if (client.value){
 	clientProfile.Name = client.value.Name
 }else{
 	router.push('/clients')
-	dashboardConfigurationStore.newMessage("WGDashboard", "Client does not exist", "danger")
+	dashboardConfigurationStore.newMessage("WireguardServer", "Client does not exist", "danger")
 }
 
 

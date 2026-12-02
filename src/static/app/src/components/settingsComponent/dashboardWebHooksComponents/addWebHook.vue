@@ -76,7 +76,7 @@ const deleteWebHook = async () => {
 			<LocaleText t="Add Webhook"></LocaleText>
 		</h6>
 		<p>
-			<LocaleText t="WGDashboard will sent a POST Request to the URL below with details of any subscribed events."></LocaleText>
+			<LocaleText t="WireguardServer will sent a POST Request to the URL below with details of any subscribed events."></LocaleText>
 		</p>
 	</div>
 	<form

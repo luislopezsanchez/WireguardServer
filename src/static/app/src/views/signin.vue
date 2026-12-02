@@ -110,7 +110,7 @@ export default {
 					<LocaleText t="Welcome to"></LocaleText>
 				</h4>
 				<span class="dashboardLogo display-3">
-					<strong>WGDashboard</strong>
+					<strong>WireguardServer</strong>
 				</span>
 				<form @submit="(e) => {e.preventDefault(); this.auth();}"
 				      class="mt-3"
@@ -192,10 +192,10 @@ export default {
 		</div>
 		<div class="d-flex container-fluid align-items-center my-1 w-100">
 			<small class="text-muted">
-				WGDashboard <strong>{{ this.version }}</strong> | Made with ❤️ by
-				<a href="https://github.com/WGDashboard"
+				WireguardServer <strong>{{ this.version }}</strong> | Made with ❤️ by
+				<a href="https://github.com/WireguardServer"
 				   class="text-decoration-none text-body"
-				   target="_blank"><strong>WGDashboard</strong></a>
+				   target="_blank"><strong>WireguardServer</strong></a>
 			</small>
 			<a href="./client" target="_blank"
 			   class="text-decoration-none ms-auto text-body"

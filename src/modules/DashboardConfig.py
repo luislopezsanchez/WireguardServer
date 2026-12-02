@@ -90,6 +90,11 @@ class DashboardConfig:
             "WireGuardConfiguration": {
                 "autostart": "",
                 "peer_tracking": "false"
+            },
+            "Backup": {
+                "enabled": "false",
+                "interval_hours": "24",
+                "keep": "7"
             }
         }
 
