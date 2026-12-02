@@ -11,9 +11,10 @@ let interval = null;
 
 onMounted(() => {
 	getData()
+	// Cada 10 s y sólo si la pestaña está visible (ahorra ancho de banda en enlaces lentos)
 	interval = setInterval(() => {
-		getData()
-	}, 5000)
+		if (document.visibilityState === 'visible') getData()
+	}, 10000)
 })
 
 onBeforeUnmount(() => {
@@ -54,14 +55,6 @@ const data = computed(() => {
 			<div class="progress" role="progressbar" style="height: 6px">
 				<div class="progress-bar" :style="{width: `${data?.CPU.cpu_percent}%` }"></div>
 			</div>
-			<div class="d-grid mt-2 gap-1" style="grid-template-columns: repeat(10, 1fr)">
-				<CpuCore
-					v-for="(cpu, count) in data?.CPU.cpu_percent_per_cpu"
-				         :key="count"
-				         :align="(count + 1) > Math.round(data?.CPU.cpu_percent_per_cpu.length / 2)"
-				         :core_number="count" :percentage="cpu"
-				></CpuCore>
-			</div>
 		</div>
 		<div class="col-md-6 col-sm-12 col-xl-3">
 			<div class="d-flex align-items-center">
@@ -78,14 +71,6 @@ const data = computed(() => {
 			</div>
 			<div class="progress" role="progressbar" style="height: 6px">
 				<div class="progress-bar bg-success" :style="{width: `${data?.Disks.find(x => x.mountPoint === '/') ? data?.Disks.find(x => x.mountPoint === '/').percent : data?.Disks[0].percent}%` }"></div>
-			</div>
-			<div class="d-grid mt-2 gap-1" style="grid-template-columns: repeat(10, 1fr)">
-				<StorageMount v-for="(disk, count) in data?.Disks"
-				              v-if="data"
-				              :key="disk.mountPoint"
-				              :align="(count + 1) > Math.round(data?.Disks.length / 2)"
-				              :mount="disk"
-				></StorageMount>
 			</div>
 		</div>
 		<div class="col-md-6 col-sm-12 col-xl-3">

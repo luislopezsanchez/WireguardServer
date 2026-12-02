@@ -36,7 +36,7 @@ const signOut = async () => {
 	}).catch(() => {
 		router.push('/signin')
 	});
-	store.newNotification("Sign out successful", "success")
+	store.newNotification("Cerraste sesión", "success")
 }
 
 const selectedConfig = ref(undefined)
@@ -48,7 +48,7 @@ const selectedConfig = ref(undefined)
 	<div class="w-100 d-flex align-items-center">
 		<a class="nav-link text-body border-start-0" aria-current="page" href="#">
 			<strong>
-				Hi, {{ store.clientProfile.Profile.Name ? store.clientProfile.Profile.Name : store.clientProfile.Email}}
+				Hola, {{ store.clientProfile.Profile && store.clientProfile.Profile.Name ? store.clientProfile.Profile.Name : (store.clientProfile.Email || 'Usuario') }}
 			</strong>
 		</a>
 		<div class="ms-auto px-3 d-flex gap-2 nav-links">
@@ -56,14 +56,14 @@ const selectedConfig = ref(undefined)
 				<i class="bi bi-gear-fill me-sm-2"></i>
 
 
-				<span>Settings</span>
+				<span>Ajustes</span>
 			</RouterLink>
 			<a role="button" @click="signOut()" class="btn btn-outline-danger rounded-3 btn-sm"
 			   :class="{disabled: signingOut}"
 			   aria-current="page">
 				<i class="bi bi-box-arrow-left me-sm-2"></i>
 				<span>
-					{{ signingOut ? 'Signing out...':'Sign Out'}}
+					{{ signingOut ? 'Cerrando sesión...':'Cerrar sesión'}}
 				</span>
 			</a>
 		</div>
@@ -77,7 +77,7 @@ const selectedConfig = ref(undefined)
 					v-for="config in configurations" :config="config"></Configuration>
 			</div>
 			<div class="text-center text-muted" v-else>
-				<small>No configuration available</small>
+				<small>Todavía no tenés conexiones VPN asignadas. Pedile al administrador que te asigne una.</small>
 			</div>
 		</div>
 		<div v-else class="d-flex p-3">

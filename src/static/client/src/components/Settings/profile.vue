@@ -2,7 +2,7 @@
 import {clientStore} from "@/stores/clientStore.js";
 const store = clientStore()
 const ProfileLabels = {
-	Name: "Name",
+	Name: "Nombre",
 }
 
 </script>
@@ -10,7 +10,7 @@ const ProfileLabels = {
 <template>
 	<div class="p-3">
 		<h5>
-			Profile
+			Perfil
 		</h5>
 		<div v-for="(val, key) in store.clientProfile.Profile">
 			<label :for="key" class="text-muted form-label">

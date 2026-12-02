@@ -192,10 +192,8 @@ export default {
 		</div>
 		<div class="d-flex container-fluid align-items-center my-1 w-100">
 			<small class="text-muted">
-				WireguardServer <strong>{{ this.version }}</strong> | Made with ❤️ by
-				<a href="https://github.com/WireguardServer"
-				   class="text-decoration-none text-body"
-				   target="_blank"><strong>WireguardServer</strong></a>
+				WireguardServer <strong>{{ this.version }}</strong> · basado en
+				<a href="https://github.com/WGDashboard/WGDashboard" class="text-decoration-none text-body" target="_blank"><strong>WGDashboard</strong></a>
 			</small>
 			<a href="./client" target="_blank"
 			   class="text-decoration-none ms-auto text-body"

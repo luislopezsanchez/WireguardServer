@@ -95,14 +95,13 @@ export default {
 					</small>
 					<small class="col-6" :class="{'col-md-3 text-md-end ': this.display === 'List'}">
 						<span class="dot me-2" :class="{active: c.ConnectedPeers > 0}"></span>
-						{{c.ConnectedPeers}} / {{c.TotalPeers}}
-						<LocaleText t="devices connected"></LocaleText>
+						{{c.TotalPeers}} {{ c.TotalPeers === 1 ? 'dispositivo' : 'dispositivos' }} · {{c.ConnectedPeers}} {{ c.ConnectedPeers === 1 ? 'conectado' : 'conectados' }}
 					</small>
 				</div>
-				<div class="small" v-if="!c.Status || c.TotalPeers === 0">
-					<span class="text-warning-emphasis me-3" v-if="!c.Status">
+				<div class="small d-flex flex-column gap-1" v-if="!c.Status || c.TotalPeers === 0">
+					<span class="text-warning-emphasis" v-if="!c.Status">
 						<i class="bi bi-exclamation-triangle me-1"></i>
-						<LocaleText t="Off: nobody can connect. Turn it on with the switch on the right."></LocaleText>
+						Apagada: nadie se puede conectar. Encendela con el interruptor <strong>Apagada / Encendida</strong> de abajo.
 					</span>
 					<RouterLink v-if="c.TotalPeers === 0" :to="'/configuration/' + c.Name + '/peers?add=1'" class="link-primary">
 						<i class="bi bi-plus-circle me-1"></i><LocaleText t="No devices yet. Add the first one"></LocaleText>

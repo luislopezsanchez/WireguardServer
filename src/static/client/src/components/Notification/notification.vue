@@ -40,11 +40,11 @@ onMounted(() => {
 	<div class="card-body">
 		<div class="d-flex align-items-center mb-2">
 			<small>
-				{{ notificationData.time.format("hh:mm A") }}
+				{{ notificationData.time.format("HH:mm") }}
 			</small>
 			<small class="ms-auto">
 				<a role="button" @click="dismiss()">
-					Dismiss<i class="bi bi-x-lg ms-2"></i>
+					Cerrar<i class="bi bi-x-lg ms-2"></i>
 				</a>
 			</small>
 		</div>

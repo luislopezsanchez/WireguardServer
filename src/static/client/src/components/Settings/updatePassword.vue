@@ -25,12 +25,12 @@ const UpdatePassword = async (e) => {
 			formInvalidMessage.value = data.message;
 		}else{
 			formInvalid.value = false
-			store.newNotification("Password updated!", "success")
+			store.newNotification("¡Listo! Tu contraseña se actualizó.", "success")
 			ResetPasswordFields()
 		}
 	}else{
 		formInvalid.value = true;
-		formInvalidMessage.value = "Error occurred"
+		formInvalidMessage.value = "Ocurrió un error. Probá de nuevo."
 	}
 }
 
@@ -45,7 +45,7 @@ const formInvalidMessage = ref("")
 	      @reset="ResetPasswordFields()" class="p-3">
 		<div class="d-flex align-items-start">
 			<h5>
-				Update Password
+				Cambiar contraseña
 			</h5>
 			<a role="button"
 			   @click="showPassword = !showPassword"
@@ -53,7 +53,7 @@ const formInvalidMessage = ref("")
 				<small>
 					<i
 						:class="[showPassword ? 'bi-eye-slash-fill':'bi-eye-fill']"
-						class="bi me-2"></i>{{ showPassword ? 'Hide':'Show'}} Password
+						class="bi me-2"></i>{{ showPassword ? 'Ocultar':'Mostrar'}} contraseñas
 				</small>
 			</a>
 		</div>
@@ -64,14 +64,14 @@ const formInvalidMessage = ref("")
 			<div class="col-sm-12">
 				<label
 					class="text-muted form-label" for="CurrentPassword">
-					<small>Current Password</small>
+					<small>Contraseña actual</small>
 				</label>
 				<input class="form-control rounded-3" :class="{'is-invalid': formInvalid}" required
 				       :type="showPassword ? 'text':'password'" autocomplete="current-password" id="CurrentPassword" v-model="Password.CurrentPassword">
 			</div>
 			<div class="col-sm-6">
 				<label class="text-muted form-label" for="NewPassword">
-					<small>New Password</small>
+					<small>Contraseña nueva</small>
 				</label>
 				<input class="form-control rounded-3"
 				       required
@@ -81,7 +81,7 @@ const formInvalidMessage = ref("")
 			</div>
 			<div class="col-sm-6">
 				<label class="text-muted form-label" for="ConfirmNewPassword">
-					<small>Confirm New Password</small>
+					<small>Repetí la contraseña nueva</small>
 				</label>
 				<input class="form-control rounded-3"
 				       required
@@ -91,8 +91,8 @@ const formInvalidMessage = ref("")
 			</div>
 		</div>
 		<div class="d-flex gap-2">
-			<button class="btn btn-sm btn-secondary rounded-3 ms-auto" type="reset">Clear</button>
-			<button class="btn btn-sm btn-danger rounded-3" type="submit">Update</button>
+			<button class="btn btn-sm btn-secondary rounded-3 ms-auto" type="reset">Borrar</button>
+			<button class="btn btn-sm btn-danger rounded-3" type="submit">Actualizar</button>
 		</div>
 	</form>
 </template>

@@ -76,11 +76,21 @@ const configurationModals = ref({
 	assignPeer: {
 		modalOpen: false
 	},
+	deliverAccess: {
+		modalOpen: false
+	},
 	peerDetails: {
 		modalOpen: false
 	}
 })
 const peerSearchBar = ref(false)
+const showTech = ref(false)
+const fmtGB = (gb) => {
+	gb = parseFloat(gb) || 0
+	if (gb <= 0) return '0 MB'
+	if (gb < 1) return (gb * 1024).toFixed(1) + ' MB'
+	return gb.toFixed(2) + ' GB'
+}
 // Fetch Peer =====================================
 const fetchPeerList = async () => {
 	await fetchGet("/api/getWireguardConfigurationInfo", {
@@ -148,13 +158,13 @@ const configurationSummary = computed(() => {
 		connectedPeers: configurationPeers.value.filter(x => x.status === "running").length,
 		totalUsage: configurationPeers.value.length > 0 ?
 			configurationPeers.value.filter(x => !x.restricted)
-				.map(x => x.total_data + x.cumu_data).reduce((a, b) => a + b, 0).toFixed(4) : 0,
+				.map(x => x.total_data + x.cumu_data).reduce((a, b) => a + b, 0).toFixed(2) : 0,
 		totalReceive: configurationPeers.value.length > 0 ?
 			configurationPeers.value.filter(x => !x.restricted)
-				.map(x => x.total_receive + x.cumu_receive).reduce((a, b) => a + b, 0).toFixed(4) : 0,
+				.map(x => x.total_receive + x.cumu_receive).reduce((a, b) => a + b, 0).toFixed(2) : 0,
 		totalSent: configurationPeers.value.length > 0 ?
 			configurationPeers.value.filter(x => !x.restricted)
-				.map(x => x.total_sent + x.cumu_sent).reduce((a, b) => a + b, 0).toFixed(4) : 0
+				.map(x => x.total_sent + x.cumu_sent).reduce((a, b) => a + b, 0).toFixed(2) : 0
 	}
 })
 
@@ -247,6 +257,18 @@ watch(() => route.query.id, (newValue) => {
 	immediate: true
 })
 
+// Al agregar UN dispositivo, abrir directamente "Entregar acceso" para ese dispositivo
+const onPeersAdded = async () => {
+	const before = new Set((configurationPeers.value || []).map(p => p.id))
+	configurationModals.value.peerNew.modalOpen = false
+	await fetchPeerList()
+	const added = (configurationPeers.value || []).filter(p => !before.has(p.id))
+	if (added.length === 1){
+		configurationModalSelectedPeer.value = added[0]
+		configurationModals.value.deliverAccess.modalOpen = true
+	}
+}
+
 // Abrir directamente el formulario de "Agregar dispositivo" con ?add=1
 watch(() => route.query.add, (v) => {
 	if (v === '1' || v === 'true'){
@@ -269,18 +291,19 @@ watch(() => route.query.add, (v) => {
 			<div class="d-flex align-items-center gap-3">
 				<h1 class="mb-0 display-4"><samp>{{configurationInfo.Name}}</samp></h1>
 			</div>
+			<p class="text-muted small mb-0 mt-1" style="max-width: 640px">
+				Red VPN. Acá agregás y administrás los dispositivos que se conectan.
+				Para pasarle la configuración a una persona, tocá <strong>Entregar acceso</strong> en su dispositivo.
+			</p>
 		</div>
 		<div class="ms-sm-auto d-flex gap-2 flex-column">
 			<div class="card rounded-3 bg-transparent ">
 				<div class="card-body py-2 d-flex align-items-center">
-					<small class="text-muted">
-						<LocaleText t="Status"></LocaleText>
-					</small>
-					<div class="dot ms-2" :class="{active: configurationInfo.Status}"></div>
+					<div class="dot me-2" :class="{active: configurationInfo.Status}"></div>
+					<small class="me-3">Red <strong>{{ configurationInfo.Status ? 'encendida' : 'apagada' }}</strong></small>
 					<div class="form-check form-switch mb-0 ms-auto pe-0 me-0">
 						<label class="form-check-label" style="cursor: pointer" :for="'switch' + configurationInfo.id">
-							<LocaleText t="On" v-if="configurationInfo.Status && !configurationToggling"></LocaleText>
-							<LocaleText t="Off" v-else-if="!configurationInfo.Status && !configurationToggling"></LocaleText>
+							<span class="small text-muted" v-if="!configurationToggling">{{ configurationInfo.Status ? 'Apagar' : 'Encender' }}</span>
 							<span v-if="configurationToggling"
 							      class="spinner-border spinner-border-sm ms-2" aria-hidden="true">
 							</span>
@@ -298,7 +321,7 @@ watch(() => route.query.add, (v) => {
 				<a
 					role="button"
 					@click="configurationModals.peerNew.modalOpen = true"
-					class="titleBtn py-2 text-decoration-none btn text-primary-emphasis bg-primary-subtle rounded-3 border-1 border-primary-subtle ">
+					class="titleBtn py-2 text-decoration-none btn btn-primary rounded-3">
 					<i class="bi bi-plus-circle me-2"></i>
 					<LocaleText t="Add Device"></LocaleText>
 				</a>
@@ -311,7 +334,17 @@ watch(() => route.query.add, (v) => {
 			</div>
 		</div>
 	</div>
-	<hr>
+	<div class="d-flex flex-wrap gap-3 align-items-center mt-3 small">
+		<span><span class="dot me-1" :class="{active: configurationSummary.connectedPeers > 0}"></span>
+			<strong>{{configurationSummary.connectedPeers}}</strong> de <strong>{{configurationPeers.length}}</strong> {{ configurationPeers.length === 1 ? 'dispositivo conectado' : 'dispositivos conectados' }} ahora</span>
+		<span class="text-muted">· Consumo total: <strong>{{fmtGB(configurationSummary.totalUsage)}}</strong></span>
+		<span class="text-muted">· Puerto UDP <samp>{{configurationInfo.ListenPort}}</samp></span>
+		<a role="button" class="ms-auto link-secondary" @click="showTech = !showTech">
+			<i class="bi me-1" :class="showTech ? 'bi-chevron-up' : 'bi-chevron-down'"></i>
+			{{ showTech ? 'Ocultar' : 'Ver' }} detalles técnicos y gráficos
+		</a>
+	</div>
+	<div v-if="showTech" class="mt-3">
 	<ConfigurationDescription :configuration="configurationInfo"></ConfigurationDescription>
 	<div class="row mt-3 gy-2 gx-2 mb-2">
 		<div class="col-12 col-lg-3">
@@ -368,7 +401,7 @@ watch(() => route.query.add, (v) => {
 						<p class="mb-0 text-muted"><small>
 							<LocaleText t="Total Usage"></LocaleText>
 						</small></p>
-						<strong class="h4">{{configurationSummary.totalUsage}} GB</strong>
+						<strong class="h4">{{fmtGB(configurationSummary.totalUsage)}}</strong>
 					</div>
 					<i class="bi bi-arrow-down-up ms-auto h2 text-muted"></i>
 				</div>
@@ -381,7 +414,7 @@ watch(() => route.query.add, (v) => {
 						<p class="mb-0 text-muted"><small>
 							<LocaleText t="Total Received"></LocaleText>
 						</small></p>
-						<strong class="h4 text-primary">{{configurationSummary.totalReceive}} GB</strong>
+						<strong class="h4 text-primary">{{fmtGB(configurationSummary.totalReceive)}}</strong>
 					</div>
 					<i class="bi bi-arrow-down ms-auto h2 text-muted"></i>
 				</div>
@@ -394,7 +427,7 @@ watch(() => route.query.add, (v) => {
 						<p class="mb-0 text-muted"><small>
 							<LocaleText t="Total Sent"></LocaleText>
 						</small></p>
-						<strong class="h4 text-success">{{configurationSummary.totalSent}} GB</strong>
+						<strong class="h4 text-success">{{fmtGB(configurationSummary.totalSent)}}</strong>
 					</div>
 					<i class="bi bi-arrow-up ms-auto h2 text-muted"></i>
 				</div>
@@ -405,7 +438,21 @@ watch(() => route.query.add, (v) => {
 		:configurationPeers="configurationPeers"
 		:configurationInfo="configurationInfo"
 	></PeerDataUsageCharts>
+	</div>
 	<hr>
+	<div class="d-flex align-items-center gap-2 mb-2">
+		<h4 class="mb-0">Dispositivos <small class="text-muted">({{configurationPeers.length}})</small></h4>
+	</div>
+	<div v-if="configurationPeers.length === 0" class="card rounded-3 mb-3">
+		<div class="card-body text-center py-5">
+			<i class="bi bi-phone display-6 text-muted d-block mb-2"></i>
+			<h5>Todavía no hay dispositivos en esta red</h5>
+			<p class="text-muted small mb-3">Agregá uno por cada celular o computadora que se va a conectar. Después vas a poder entregarle el acceso con un QR, un archivo o un enlace.</p>
+			<button class="btn btn-primary rounded-3" @click="configurationModals.peerNew.modalOpen = true">
+				<i class="bi bi-plus-circle me-2"></i>Agregar dispositivo
+			</button>
+		</div>
+	</div>
 	<div style="margin-bottom: 10rem">
 		<PeerSearch
 			v-if="configurationPeers.length > 0"
@@ -436,6 +483,7 @@ watch(() => route.query.add, (v) => {
 				      @qrcode="configurationModalSelectedPeer = peer; configurationModals.peerQRCode.modalOpen = true;"
 				      @configurationFile="configurationModalSelectedPeer = peer; configurationModals.peerConfigurationFile.modalOpen = true;"
 				      @assign="configurationModalSelectedPeer = peer; configurationModals.assignPeer.modalOpen = true;"
+				      @deliver="configurationModalSelectedPeer = peer; configurationModals.deliverAccess.modalOpen = true;"
 				></Peer>
 			</div>
 		</TransitionGroup>
@@ -457,7 +505,7 @@ watch(() => route.query.add, (v) => {
 			<PeerAddModal
 				v-if="configurationModals.peerNew.modalOpen"
 				@close="configurationModals.peerNew.modalOpen = false"
-				@addedPeers="configurationModals.peerNew.modalOpen = false; fetchPeerList()"
+				@addedPeers="onPeersAdded()"
 			></PeerAddModal>
 		</Suspense>
 		<PeerJobsAllModal

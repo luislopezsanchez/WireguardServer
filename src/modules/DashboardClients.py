@@ -243,7 +243,7 @@ class DashboardClients:
         if UserProvidedTotp is None:
             if data.get('TotpKeyVerified') is None:
                 return True, pyotp.totp.TOTP(data.get('TotpKey')).provisioning_uri(name=data.get('Email'),
-                                                                                   issuer_name="WGDashboard Client")
+                                                                                   issuer_name="WireguardServer Portal")
         else:
             totpMatched = pyotp.totp.TOTP(data.get('TotpKey')).verify(UserProvidedTotp)
             if not totpMatched:

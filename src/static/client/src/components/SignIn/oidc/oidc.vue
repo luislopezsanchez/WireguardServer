@@ -19,14 +19,14 @@ if (getProviders && Object.keys(getProviders.data).length > 0){
 	<div v-if="providers">
 		<hr>
 		<h6 class="text-center text-muted mb-3">
-			<small>Sign in with</small>
+			<small>Iniciá sesión con</small>
 		</h6>
 		<div class="d-flex gap-2">
 			<suspense>
 				<OidcBtn :provider="provider" :name="name" v-for="(provider, name) in providers"></OidcBtn>
 				<template #fallback>
 					<a class="btn btn-sm btn-outline-body rounded-3 w-100 disabled">
-						Loading...
+						Cargando...
 					</a>
 				</template>
 			</suspense>

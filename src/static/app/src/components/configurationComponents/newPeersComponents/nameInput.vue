@@ -16,13 +16,13 @@ export default {
 	<div :class="{inactiveField: this.bulk}">
 		<label for="peer_name_textbox" class="form-label">
 			<small class="text-muted">
-				<LocaleText t="Name"></LocaleText>
+				Nombre del dispositivo
 			</small>
 		</label>
 		<input type="text" class="form-control form-control-sm rounded-3"
 		       :disabled="this.saving || this.bulk"
 		       v-model="this.data.name"
-		       id="peer_name_textbox" placeholder="">
+		       id="peer_name_textbox" placeholder="Ej: Celular de Ana, Notebook de Juan">
 	</div>
 </template>
 

@@ -11,7 +11,9 @@ def post_worker_init(worker):
 
 worker_class = 'gthread'
 workers = 1
-threads = 2
+# Más hilos: con 2, una sola petición lenta (estado del sistema, wg show) dejaba en cola
+# todos los clics del usuario. 1 worker se mantiene porque el estado vive en memoria.
+threads = 8
 bind = f"{app_host}:{app_port}"
 daemon = True
 pidfile = './gunicorn.pid'

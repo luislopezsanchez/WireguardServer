@@ -15,7 +15,8 @@ const router = createRouter({
 			path: '/',
 			component: Index,
 			meta: {
-				auth: true
+				auth: true,
+				title: "Mis conexiones VPN"
 			},
 			name: "Home"
 		},
@@ -23,27 +24,32 @@ const router = createRouter({
 			path: '/settings',
 			component: Settings,
 			meta: {
-				auth: true
+				auth: true,
+				title: "Ajustes"
 			},
 			name: "Settings"
 		},
 		{
 			path: '/signin',
 			component: SignIn,
-			name: "Sign In"
+			name: "Sign In",
+			meta: { title: "Iniciar sesión" }
 		},
 		{
 			path: '/signup',
 			component: SignUp,
-			name: "Sign Up"
+			name: "Sign Up",
+			meta: { title: "Crear cuenta" }
 		},
 		{
 			path: '/signout',
-			name: "Sign Out"
+			name: "Sign Out",
+			meta: { title: "Cerrar sesión" }
 		},
 		{
 			path: '/forgotPassword',
 			name: "Forgot Password",
+			meta: { title: "Recuperar contraseña" },
 			component: ForgotPassword
 		}
 	]
@@ -52,7 +58,7 @@ router.beforeEach(async (to, from, next) => {
 	const store = clientStore()
 	if (to.path === "/signup" && !store.serverInformation.SignUp.enable){
 		next('/signin')
-		store.newNotification("Sign up is disabled. Please contact administrator for more information", "warning")
+		store.newNotification("La creación de cuentas está desactivada. Pedile acceso al administrador.", "warning")
 	}
 
 	if (to.path === '/signout'){
@@ -61,14 +67,14 @@ router.beforeEach(async (to, from, next) => {
 		}).catch(() => {
 			next('/signin')
 		});
-		store.newNotification("Sign in session ended, please sign in again", "warning")
+		store.newNotification("Tu sesión terminó. Iniciá sesión de nuevo.", "warning")
 	}else{
 		if (to.meta.auth){
 			const status = await axiosGet('/api/validateAuthentication')
 			if (status){
 				next()
 			}else{
-				store.newNotification("Sign in session ended, please sign in again", "warning")
+				store.newNotification("Tu sesión terminó. Iniciá sesión de nuevo.", "warning")
 				next('/signin')
 			}
 		}else{
@@ -78,7 +84,7 @@ router.beforeEach(async (to, from, next) => {
 })
 
 router.afterEach((to, from, next) => {
-	document.title = to.name + ' | WGDashboard Client'
+	document.title = (to.meta && to.meta.title ? to.meta.title + ' | ' : '') + 'WireguardServer · Portal'
 })
 
 export default router

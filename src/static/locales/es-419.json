@@ -20,7 +20,7 @@
 	"You're on the latest version": "Tenés la última versión",
 	"WireGuard Configurations": "Redes VPN",
 	"You don't have any WireGuard configurations yet. Please check the configuration folder or change it in Settings. By default the folder is /etc/wireguard.": "Todavía no tenés redes VPN. Revisá la carpeta de configuración o cambiala en Ajustes. Por defecto, la carpeta es /etc/wireguard.",
-	"Configuration": "Nueva red VPN",
+	"Configuration": "Red VPN",
 	"Configurations": "Redes VPN",
 	"Peers Default Settings": "Ajustes predeterminados de dispositivos",
 	"Dashboard Theme": "Tema del panel",
@@ -559,5 +559,14 @@
 	"Ping!": "¡Hacer ping!",
 	"Peer Historical Endpoint Tracking": "Registro de IPs de origen de dispositivos",
 	"Upload": "Subir",
-	"Trace!": "¡Rastrear!"
+	"Trace!": "¡Rastrear!",
+	"Downloading\\.\\.\\.": "Descargando...",
+	"Hide Keys": "Ocultar claves",
+	"Show Keys": "Mostrar claves",
+	"No Handshake": "Nunca se conectó",
+	"Not Connected": "Sin conexión",
+	"Peer Historical Data Usage of ": "Consumo histórico de ",
+	"Restoring\\.\\.\\.": "Restaurando...",
+	"Sign In With ": "Iniciar sesión con ",
+	"This configuration has ": "Esta red tiene "
 }

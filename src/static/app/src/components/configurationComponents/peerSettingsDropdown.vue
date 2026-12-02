@@ -98,7 +98,7 @@ export default {
 <template>
 	<ul
 		:class="{'dropup': dropup}"
-		class="dropdown-menu mt-2 shadow-lg d-block rounded-3" id="peerDropdown" style="max-width: 200px">
+		class="dropdown-menu mt-2 shadow-lg d-block rounded-3" id="peerDropdown" style="max-width: 240px">
 		<template v-if="!this.Peer.restricted">
 			<template v-if="!this.confirmDelete">
 				<template v-if="this.Peer.status === 'running'">
@@ -122,23 +122,29 @@ export default {
 				</template>
 				<template v-else>
 					<li>
-						<div class="text-center text-muted">
-							
-						</div>
-						<div class="d-flex" style="padding-left: var(--bs-dropdown-item-padding-x); padding-right: var(--bs-dropdown-item-padding-x);">
-							<PeerSettingsDropdownTool icon="bi-download" 
-							                          title="Download"
-							                          @click="this.downloadPeer()"></PeerSettingsDropdownTool>
-							<PeerSettingsDropdownTool icon="bi-qr-code" 
-							                          title="QR Code"
-							                          @click="this.$emit('qrcode')"></PeerSettingsDropdownTool>
-							<PeerSettingsDropdownTool icon="bi-body-text" 
-							                          title="Configuration File"
-							                          @click="this.$emit('configurationFile')"></PeerSettingsDropdownTool>
-							<PeerSettingsDropdownTool icon="bi-share" 
-							                          title="Share Peer"
-							                          @click="this.$emit('share')"></PeerSettingsDropdownTool>
-						</div>
+						<a class="dropdown-item d-flex fw-semibold text-primary" role="button" @click="this.$emit('deliver')">
+							<i class="me-auto bi bi-send"></i> Entregar acceso
+						</a>
+					</li>
+					<li>
+						<a class="dropdown-item d-flex" role="button" @click="this.$emit('qrcode')">
+							<i class="me-auto bi bi-qr-code"></i> Ver código QR
+						</a>
+					</li>
+					<li>
+						<a class="dropdown-item d-flex" role="button" @click="this.downloadPeer()">
+							<i class="me-auto bi bi-download"></i> Descargar archivo .conf
+						</a>
+					</li>
+					<li>
+						<a class="dropdown-item d-flex" role="button" @click="this.$emit('share')">
+							<i class="me-auto bi bi-link-45deg"></i> Enlace / correo
+						</a>
+					</li>
+					<li>
+						<a class="dropdown-item d-flex" role="button" @click="this.$emit('configurationFile')">
+							<i class="me-auto bi bi-body-text"></i> Ver configuración
+						</a>
 					</li>
 				</template>
 				<li><hr class="dropdown-divider"></li>
@@ -240,7 +246,7 @@ export default {
 <style scoped>
 .dropdown-menu{
 	right: 0;
-	min-width: 200px;
+	min-width: 230px;
 }
 
 .dropdown-menu.dropup{

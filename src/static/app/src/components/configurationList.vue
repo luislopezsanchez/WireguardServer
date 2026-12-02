@@ -64,7 +64,6 @@ export default {
 <template>
 	<div class="mt-md-5 mt-3">
 		<div class="container-fluid">
-			<SystemStatus></SystemStatus>
 			<GettingStarted></GettingStarted>
 			<div class="d-flex mb-2 configurationListTitle align-items-md-center gap-2 flex-column flex-md-row">
 				<h2 class="text-body d-flex mb-0">
@@ -73,7 +72,7 @@ export default {
 				<RouterLink to="/new_configuration"
 				            :title="GetLocale('Create another VPN network (another WireGuard server with its own port and IP range)')"
 				            class="ms-md-auto py-2 text-decoration-none btn text-primary-emphasis bg-primary-subtle rounded-3 border-1 border-primary-subtle">
-					<i class="bi bi-plus-circle me-2"></i><LocaleText t="Configuration"></LocaleText>
+					<i class="bi bi-plus-circle me-2"></i>Nueva red VPN
 				</RouterLink>
 				<RouterLink to="/restore_configuration"
 				            :title="GetLocale('Bring back a VPN network from a saved backup copy')"
@@ -86,7 +85,7 @@ export default {
 				<LocaleText t="Each VPN network is a WireGuard server. Inside it you add the devices (phones, computers) that will connect. Click a network to manage its devices."></LocaleText>
 			</p>
 			<Transition name="fade">
-				<div class="text-body filter mb-3 d-flex gap-2 flex-column flex-md-row" v-if="this.wireguardConfigurationsStore.ConfigurationLoaded">
+				<div class="text-body filter mb-3 d-flex gap-4 flex-column flex-md-row" v-if="this.wireguardConfigurationsStore.ConfigurationLoaded && this.wireguardConfigurationsStore.Configurations.length > 1">
 					<div class="d-flex align-items-center gap-3 align-items-center mb-3 mb-md-0">
 						<small class="text-muted">
 							<LocaleText t="Sort By"></LocaleText>
@@ -125,7 +124,7 @@ export default {
 						<label for="configurationSearch" class="text-muted">
 							<i class="bi bi-search me-2"></i>
 						</label>
-						<input class="form-control form-control-sm rounded-3"
+						<input class="form-control form-control-sm rounded-3" style="min-width: 220px"
 						       v-model="this.searchKey"
 						       :placeholder="GetLocale('Search network by name or key')"
 						       id="configurationSearch">
@@ -148,7 +147,7 @@ export default {
 						:key="c.Name" :c="c"></ConfigurationCard>
 				</TransitionGroup>
 			</div>
-			
+			<div class="mt-5"><SystemStatus></SystemStatus></div>
 		</div>
 	</div>
 	

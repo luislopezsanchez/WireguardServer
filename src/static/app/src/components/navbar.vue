@@ -50,7 +50,7 @@ export default {
 			}
 		})
 		this.wireguardConfigurationsStore.ConfigurationListInterval = setInterval(() => {
-			this.wireguardConfigurationsStore.getConfigurations()
+			if (document.visibilityState === 'visible') this.wireguardConfigurationsStore.getConfigurations()
 		}, 10000)
 	}
 }
@@ -76,53 +76,41 @@ export default {
 						<RouterLink class="nav-link rounded-3"
 						            to="/" exact-active-class="active">
 							<i class="bi bi-house me-2"></i>
-							<LocaleText t="Home"></LocaleText>	
+							<LocaleText t="Home"></LocaleText>
 						</RouterLink></li>
-					<li class="nav-item">
-						<RouterLink class="nav-link rounded-3" to="/settings" 
-						            active-class="active">
-							<i class="bi bi-gear me-2"></i>
-							<LocaleText t="Settings"></LocaleText>	
-						</RouterLink>
-					</li>
-					<li class="nav-item">
-						<RouterLink class="nav-link rounded-3" to="/clients"
-						            active-class="active">
-							<i class="bi bi-people me-2"></i>
-							<LocaleText t="Clients"></LocaleText>
-						</RouterLink>
-					</li>
-					<li class="nav-item">
-						<RouterLink class="nav-link rounded-3" to="/webhooks"
-									active-class="active">
-							<i class="bi bi-postcard me-2"></i>
-							<LocaleText t="Webhooks"></LocaleText>
-						</RouterLink>
-					</li>
-					<li class="nav-item">
-						<a class="nav-link rounded-3" role="button" @click="openGuideModal = true">
-							<i class="bi bi-question-circle me-2"></i>
-							<LocaleText t="Help"></LocaleText>
-						</a>
-					</li>
 				</ul>
-				<hr class="text-body my-2">
-				<h6 class="sidebar-heading px-3 mt-3 mb-1 text-muted text-center">
-					<LocaleText t="WireGuard Configurations"></LocaleText>
+				<h6 class="sidebar-heading px-3 mt-3 mb-1 text-muted small text-uppercase">
+					<i class="bi bi-shield-lock me-1"></i>Redes VPN
 				</h6>
 				<ul class="nav flex-column px-2 gap-1">
 					<li class="nav-item" v-for="c in this.wireguardConfigurationsStore.sortConfigurations">
-						<RouterLink :to="'/configuration/'+c.Name + '/peers'" class="nav-link nav-conf-link rounded-3"
+						<RouterLink :to="'/configuration/'+c.Name + '/peers'" class="nav-link nav-conf-link rounded-3 d-flex align-items-center"
 						            active-class="active"
-						            >
+						            :title="c.Status ? 'Encendida' : 'Apagada'">
 							<span class="dot me-2" :class="{active: c.Status}"></span>
-							{{c.Name}}
+							<samp>{{c.Name}}</samp>
+							<small class="ms-auto text-body-secondary" :title="c.TotalPeers + ' dispositivos'"><i class="bi bi-phone"></i> {{ c.TotalPeers }}</small>
+						</RouterLink>
+					</li>
+					<li class="nav-item">
+						<RouterLink to="/new_configuration" class="nav-link rounded-3 small text-muted" active-class="active">
+							<i class="bi bi-plus-circle me-2"></i>Nueva red VPN
 						</RouterLink>
 					</li>
 				</ul>
-				<hr class="text-body my-2">
-				<h6 class="sidebar-heading px-3 mt-3 mb-1 text-muted text-center">
-					<LocaleText t="Tools"></LocaleText>
+				<h6 class="sidebar-heading px-3 mt-3 mb-1 text-muted small text-uppercase">
+					<i class="bi bi-people me-1"></i>Personas
+				</h6>
+				<ul class="nav flex-column px-2 gap-1">
+					<li class="nav-item">
+						<RouterLink class="nav-link rounded-3" to="/clients" active-class="active"
+						            title="Cuentas para que cada persona descargue sus dispositivos desde un portal">
+							<i class="bi bi-person-badge me-2"></i>Portal de usuarios
+						</RouterLink>
+					</li>
+				</ul>
+				<h6 class="sidebar-heading px-3 mt-3 mb-1 text-muted small text-uppercase">
+					<i class="bi bi-tools me-1"></i><LocaleText t="Tools"></LocaleText>
 				</h6>
 				<ul class="nav flex-column px-2 gap-1">
 					<li class="nav-item">
@@ -132,15 +120,40 @@ export default {
 						</RouterLink>
 					</li>
 					<li class="nav-item">
-						<RouterLink to="/ping" class="nav-link rounded-3" active-class="active">
+						<RouterLink to="/ping" class="nav-link rounded-3" active-class="active"
+						            title="Comprobar si un dispositivo responde">
 							<i class="bi bi-broadcast me-2"></i>
 							<LocaleText t="Ping"></LocaleText>
 						</RouterLink></li>
 					<li class="nav-item">
-						<RouterLink to="/traceroute" class="nav-link rounded-3" active-class="active">
+						<RouterLink to="/traceroute" class="nav-link rounded-3" active-class="active"
+						            title="Ver el camino de red hasta una dirección">
 							<i class="bi bi-signpost-split me-2"></i>
 							<LocaleText t="Traceroute"></LocaleText>
 						</RouterLink>
+					</li>
+				</ul>
+				<h6 class="sidebar-heading px-3 mt-3 mb-1 text-muted small text-uppercase">
+					<i class="bi bi-sliders me-1"></i>Configuración
+				</h6>
+				<ul class="nav flex-column px-2 gap-1">
+					<li class="nav-item">
+						<RouterLink class="nav-link rounded-3" to="/settings" active-class="active">
+							<i class="bi bi-gear me-2"></i>
+							<LocaleText t="Settings"></LocaleText>
+						</RouterLink>
+					</li>
+					<li class="nav-item">
+						<RouterLink class="nav-link rounded-3" to="/webhooks" active-class="active"
+						            title="Avisar a otros sistemas cuando pasa algo (avanzado)">
+							<i class="bi bi-plug me-2"></i>Integraciones
+						</RouterLink>
+					</li>
+					<li class="nav-item">
+						<a class="nav-link rounded-3" role="button" @click="openGuideModal = true">
+							<i class="bi bi-question-circle me-2"></i>
+							<LocaleText t="Help"></LocaleText>
+						</a>
 					</li>
 				</ul>
 				<hr class="text-body my-2">

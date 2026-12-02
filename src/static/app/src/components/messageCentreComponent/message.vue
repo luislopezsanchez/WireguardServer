@@ -54,7 +54,7 @@ export default {
 						{{this.message.from}}
 					</small>
 					<small class="ms-auto">
-						{{dayjs().format("hh:mm A")}}
+						{{dayjs().format("HH:mm")}}
 					</small>
 				</div>
 				<div v-else>

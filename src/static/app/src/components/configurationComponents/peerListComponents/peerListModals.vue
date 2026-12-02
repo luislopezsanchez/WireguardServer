@@ -13,6 +13,7 @@ const PeerQRCodeModal = defineAsyncComponent(() => import("@/components/configur
 const PeerConfigurationFileModal = defineAsyncComponent(() => import("@/components/configurationComponents/peerConfigurationFile.vue"))
 const PeerSettingsModal = defineAsyncComponent(() => import("@/components/configurationComponents/peerSettings.vue"))
 const PeerDetailsModal = defineAsyncComponent(() => import("@/components/configurationComponents/peerDetailsModal.vue"))
+const DeliverAccessModal = defineAsyncComponent(() => import("@/components/configurationComponents/deliverAccessModal.vue"))
 
 </script>
 
@@ -55,6 +56,13 @@ const PeerDetailsModal = defineAsyncComponent(() => import("@/components/configu
 			:selectedPeer="configurationModalSelectedPeer"
 			@close="configurationModals.assignPeer.modalOpen = false"
 			v-if="configurationModals.assignPeer.modalOpen"></PeerAssignModal>
+		<DeliverAccessModal
+			key="DeliverAccessModal"
+			v-if="configurationModals.deliverAccess.modalOpen"
+			:selectedPeer="configurationModalSelectedPeer"
+			@assign="configurationModals.deliverAccess.modalOpen = false; configurationModals.assignPeer.modalOpen = true"
+			@email="configurationModals.deliverAccess.modalOpen = false; configurationModals.peerShare.modalOpen = true"
+			@close="configurationModals.deliverAccess.modalOpen = false"></DeliverAccessModal>
 
 	</TransitionGroup>
 

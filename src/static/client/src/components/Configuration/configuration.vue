@@ -65,10 +65,10 @@ const emits = defineEmits(['select'])
 			<div>
 				<div class="mb-1 d-flex align-items-center">
 					<small class="text-muted ">
-						<i class="bi bi-bar-chart-fill me-1"></i> Data Usage
+						<i class="bi bi-bar-chart-fill me-1"></i> Datos usados
 					</small>
 					<small class="fw-bold ms-auto">
-						{{ props.config.data.toFixed(4) }} / {{ totalDataLimit ? parseFloat(totalDataLimit).toFixed(4) : 'Unlimited'}} GB
+						{{ props.config.data.toFixed(2) }} GB / {{ totalDataLimit ? parseFloat(totalDataLimit).toFixed(2) + ' GB' : 'Sin límite'}}
 					</small>
 				</div>
 				<div class="progress" role="progressbar" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100" style="height: 6px">
@@ -79,16 +79,16 @@ const emits = defineEmits(['select'])
 			<div>
 				<div class="mb-1 d-flex align-items-center">
 					<small class="text-muted">
-						<i class="bi bi-calendar me-1"></i> Valid Until
+						<i class="bi bi-calendar me-1"></i> Válida hasta
 					</small>
 					<small class="fw-bold ms-auto">
-						{{ dateLimit ? dateLimit : 'Unlimited Time' }}
+						{{ dateLimit ? dateLimit : 'Sin vencimiento' }}
 					</small>
 				</div>
 			</div>
 
 			<button class="btn btn-outline-body rounded-3 flex-grow-1 fw-bold w-100" @click="emits('select')">
-				<i class="bi bi-link-45deg me-2"></i><small>Connect</small>
+				<i class="bi bi-link-45deg me-2"></i><small>Conectar</small>
 			</button>
 		</div>
 

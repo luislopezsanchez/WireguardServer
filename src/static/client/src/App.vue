@@ -15,11 +15,6 @@ import NotificationList from "@/components/Notification/notificationList.vue";
 					</RouterView>
 				</Suspense>
 			</div>
-			<div style="font-size: 0.8rem" class="text-center text-muted">
-				<small>
-					Background image by <a href="https://unsplash.com/photos/body-of-water-aExT3y92x5o">Fabrizio Conti</a>
-				</small><br>
-			</div>
 		</div>
 		<NotificationList></NotificationList>
 	</div>

@@ -247,6 +247,8 @@ def startThreads():
     scheduleJobThread.start()
     backupThread = threading.Thread(target=backupBackgroundThread, daemon=True)
     backupThread.start()
+    statusThread = threading.Thread(target=systemStatusBackgroundThread, daemon=True)
+    statusThread.start()
 
 dictConfig({
     'version': 1,
@@ -1620,7 +1622,7 @@ def API_Welcome_GetTotpLink():
         DashboardConfig.SetConfig("Account", "totp_key", pyotp.random_base32(), True)
         return ResponseObject(
             data=pyotp.totp.TOTP(DashboardConfig.GetConfig("Account", "totp_key")[1]).provisioning_uri(
-                issuer_name="WGDashboard"))
+                issuer_name="WireguardServer"))
     return ResponseObject(False)
 
 
@@ -1762,7 +1764,29 @@ def API_Email_PreviewBody():
 
 @app.get(f'{APP_PREFIX}/api/systemStatus')
 def API_SystemStatus():
-    return ResponseObject(data=SystemStatus)
+    # Devuelve una foto cacheada (la arma un hilo en segundo plano). Antes cada
+    # llamada bloqueaba ~1 s uno de los 2 hilos de gunicorn y recorría todos los procesos.
+    snap = _systemStatusCache.get("data")
+    if snap is None:
+        snap = _buildSystemStatusSnapshot()
+    return ResponseObject(data=snap)
+
+
+_systemStatusCache = {"data": None}
+
+
+def _buildSystemStatusSnapshot():
+    return json.loads(app.json.dumps(SystemStatus))
+
+
+def systemStatusBackgroundThread():
+    while True:
+        try:
+            with app.app_context():
+                _systemStatusCache["data"] = _buildSystemStatusSnapshot()
+        except Exception as e:
+            app.logger.error("System status thread error", e)
+        time.sleep(5)
 
 @app.get(f'{APP_PREFIX}/api/protocolsEnabled')
 def API_ProtocolsEnabled():
@@ -1817,6 +1841,39 @@ def API_Clients_AllClients():
 @app.get(f'{APP_PREFIX}/api/clients/allClientsRaw')
 def API_Clients_AllClientsRaw():
     return ResponseObject(data=DashboardClients.GetAllClientsRaw())
+
+@app.post(f'{APP_PREFIX}/api/clients/createClient')
+def API_Clients_CreateClient():
+    """Crear una cuenta del portal de usuarios desde el panel (opcionalmente asignándole un dispositivo)."""
+    data = request.get_json() or {}
+    email = str(data.get('Email', '')).strip()
+    name = str(data.get('Name', '')).strip()
+    password = str(data.get('Password', ''))
+    if not email or not password:
+        return ResponseObject(False, "Completá el correo y la contraseña")
+    status, msg = DashboardClients.SignUp(email, password, password)
+    if not status:
+        es = {
+            "Password must be 8 characters or more": "La contraseña debe tener al menos 8 caracteres",
+            "Password must contain at least 1 lowercase character": "La contraseña debe tener al menos una minúscula",
+            "Password must contain at least 1 uppercase character": "La contraseña debe tener al menos una mayúscula",
+            "Password must contain at least 1 number": "La contraseña debe tener al menos un número",
+            "Email already signed up": "Ya existe un usuario con ese correo",
+        }
+        if msg and msg.startswith("Password must contain at least 1 special"):
+            msg = "La contraseña debe tener al menos un símbolo (por ejemplo - . ! @ #)"
+        return ResponseObject(False, es.get(msg, msg))
+    created = DashboardClients.SignIn_UserExistence(email)
+    if not created:
+        return ResponseObject(False, "No se pudo crear el usuario")
+    clientId = created.get("ClientID")
+    if name:
+        DashboardClients.UpdateClientProfile(clientId, name)
+    configurationName = data.get('ConfigurationName')
+    peer = data.get('Peer')
+    if configurationName and peer:
+        DashboardClients.AssignClient(configurationName, peer, clientId)
+    return ResponseObject(True, "Usuario creado", data={"ClientID": clientId})
 
 @app.post(f'{APP_PREFIX}/api/clients/assignClient')
 def API_Clients_AssignClient():

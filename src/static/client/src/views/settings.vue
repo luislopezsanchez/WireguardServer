@@ -11,9 +11,9 @@ await store.getClientProfile();
 	<div class="w-100 d-flex align-items-center p-3">
 		<RouterLink to="/" class=" text-body btn btn-outline-body rounded-3 btn-sm" aria-current="page" href="#">
 			<i class="bi bi-chevron-left me-sm-2"></i>
-			<span>Back</span>
+			<span>Volver</span>
 		</RouterLink>
-		<strong class="ms-auto">Settings</strong>
+		<strong class="ms-auto">Ajustes</strong>
 	</div>
 	<UpdatePassword v-if="store.clientProfile.SignInMethod === 'local'"></UpdatePassword>
 </div>

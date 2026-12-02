@@ -28,21 +28,21 @@ const download = computed(() => {
 <div class="p-2 position-fixed top-0 start-0 vw-100 vh-100 d-flex qrcodeContainer p-3 overflow-scroll flex-column">
 	<div>
 		<a role="button" @click="emits('back')" class="btn btn-outline-body rounded-3 btn-sm">
-			<i class="me-2 bi bi-chevron-left"></i> Back
+			<i class="me-2 bi bi-chevron-left"></i> Volver
 		</a>
 	</div>
 	<div class="m-auto d-flex gap-3 flex-column p-3" style="max-width: 400px">
 
 		<div class="d-flex flex-column gap-2 align-items-center">
 			<Qrcode :content="props.qrcodeData.file"></Qrcode>
-			<small>
-				Scan with {{ protocol === "wg" ? 'WireGuard':'AmneziaWG'}} App
+			<small class="text-center">
+				<i class="bi bi-phone me-1"></i>En el celular: instalá la app {{ protocol === "wg" ? 'WireGuard':'AmneziaWG'}}, tocá + y escaneá este código QR.
 			</small>
 
 			<div v-if="amneziaVPN" class="d-flex flex-column gap-2 align-items-center">
 				<Qrcode :content="amneziaVPN"></Qrcode>
 				<small>
-					Scan with AmneziaVPN App
+					En el celular: escaneá este código QR con la app AmneziaVPN.
 				</small>
 			</div>
 
@@ -51,8 +51,11 @@ const download = computed(() => {
 				:download="props.qrcodeData.fileName + '.conf'"
 				:href="download"
 				class="btn bg-primary-subtle border-primary-subtle rounded-3">
-				<i class="bi bi-download me-2"></i>Download
+				<i class="bi bi-download me-2"></i>Descargar archivo
 			</a>
+			<small class="text-center text-muted">
+				<i class="bi bi-laptop me-1"></i>En la computadora: descargá el archivo e importalo en la app {{ protocol === "wg" ? 'WireGuard':'AmneziaWG'}}.
+			</small>
 
 		</div>
 	</div>

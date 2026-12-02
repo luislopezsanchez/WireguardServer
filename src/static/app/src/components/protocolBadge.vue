@@ -12,11 +12,11 @@ const props = defineProps({
 <div class="position-relative">
 	<span class="badge wireguardBg rounded-3 shadow z-1"
 		  v-if="protocol === 'wg'">
-		WireGuard <LocaleText t="Configuration" v-if="!mini"></LocaleText>
+		WireGuard
 	</span>
 	<span class="badge amneziawgBg rounded-3 shadow"
 		  v-else-if="protocol === 'awg'">
-		AmneziaWG <LocaleText t="Configuration" v-if="!mini"></LocaleText>
+		AmneziaWG
 	</span>
 </div>
 </template>

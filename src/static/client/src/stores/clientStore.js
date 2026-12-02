@@ -31,7 +31,7 @@ export const clientStore = defineStore('clientStore',  {
 			if (data){
 				this.clientProfile = data.data
 			}else{
-				this.newNotification("Failed to fetch client profile", "danger")
+				this.newNotification("No pudimos cargar tu perfil. Probá de nuevo en un rato.", "danger")
 			}
 		},
 		async getConfigurations(){
@@ -39,7 +39,7 @@ export const clientStore = defineStore('clientStore',  {
 			if (data){
 				this.configurations = data.data
 			}else{
-				this.newNotification("Failed to fetch configurations", "danger")
+				this.newNotification("No pudimos cargar tus conexiones VPN. Probá de nuevo en un rato.", "danger")
 			}
 		}
 	}

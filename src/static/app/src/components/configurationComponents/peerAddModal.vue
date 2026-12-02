@@ -71,7 +71,7 @@ const peerCreate = () => {
 	saving.value = true
 	fetchPost("/api/addPeers/" + route.params.id, peerData.value, (res) => {
 		if (res.status){
-			dashboardStore.newMessage("Server", "Peer created successfully", "success")
+			dashboardStore.newMessage("WireguardServer", "Dispositivo creado", "success")
 			emits('addedPeers')
 		}else{
 			dashboardStore.newMessage("Server", res.message, "danger")
@@ -92,45 +92,56 @@ watch(() => {
 <template>
 	<div class="peerSettingContainer w-100 h-100 position-absolute top-0 start-0 overflow-y-scroll" ref="editConfigurationContainer">
 		<div class="container d-flex h-100 w-100">
-			<div class="m-auto modal-dialog-centered dashboardModal" style="width: 1000px">
+			<div class="m-auto modal-dialog-centered dashboardModal" style="width: 720px; max-width: 100%">
 				<div class="card rounded-3 shadow flex-grow-1">
-					<div class="card-header bg-transparent d-flex align-items-center gap-2 border-0 p-4">
-						<h4 class="mb-0">
-							<LocaleText t="Add Peers"></LocaleText>
-						</h4>
-						<button type="button" class="btn-close ms-auto" @click="emits('close')"></button>
+					<div class="card-header bg-transparent d-flex align-items-start gap-2 border-0 p-4 pb-2">
+						<div>
+							<h4 class="mb-1"><i class="bi bi-phone me-2"></i>Agregar dispositivo</h4>
+							<p class="text-muted small mb-0">
+								Un dispositivo es cada celular, computadora o router que se va a conectar a la red
+								<samp>{{ route.params.id }}</samp>. Sólo necesitás ponerle un nombre.
+							</p>
+						</div>
+						<button type="button" class="btn-close ms-auto" @click="emits('close')" title="Cerrar"></button>
 					</div>
 					<div class="card-body px-4 pb-4">
-						<div class="d-flex flex-column gap-2">
-							<BulkAdd :saving="saving" :data="peerData" :availableIp="availableIp"></BulkAdd>
-							<template v-if="!peerData.bulkAdd">
-								<hr class="mb-0 mt-2">
-								<NameInput :saving="saving" :data="peerData"></NameInput>
-								<NotesInput :saving="saving" :data="peerData"></NotesInput>
-								<PrivatePublicKeyInput :saving="saving" :data="peerData"></PrivatePublicKeyInput>
-								<AllowedIPsInput :availableIp="availableIp" :saving="saving" :data="peerData"></AllowedIPsInput>
-							</template>
+						<div class="d-flex flex-column gap-2" v-if="!peerData.bulkAdd">
+							<NameInput :saving="saving" :data="peerData"></NameInput>
+							<div class="small text-muted">
+								<i class="bi bi-magic me-1"></i>
+								El panel le asigna una dirección dentro de la VPN y genera sus claves automáticamente.
+								Al terminar te mostramos cómo pasarle el acceso.
+							</div>
 						</div>
-						<hr>
-						<div class="accordion mb-3" id="peerAddModalAccordion">
+						<div class="alert alert-info small rounded-3 mb-0" v-else>
+							<i class="bi bi-collection me-1"></i>
+							Modo <strong>varios a la vez</strong>: indicá la cantidad en Opciones avanzadas. Los nombres e IPs se generan solos.
+						</div>
+						<div class="accordion my-3" id="peerAddModalAccordion">
 							<div class="accordion-item">
 								<h2 class="accordion-header">
-									<button class="accordion-button collapsed rounded-3" type="button" 
+									<button class="accordion-button collapsed rounded-3" type="button"
 									        data-bs-toggle="collapse" data-bs-target="#peerAddModalAccordionAdvancedOptions">
-										<LocaleText t="Advanced Options"></LocaleText>
+										<i class="bi bi-sliders me-2"></i>Opciones avanzadas
+										<small class="text-muted ms-2">(crear varios, cambiar IP, claves o DNS)</small>
 									</button>
 								</h2>
 								<div id="peerAddModalAccordionAdvancedOptions"
 								     class="accordion-collapse collapse collapsed" data-bs-parent="#peerAddModalAccordion">
 									<div class="accordion-body rounded-bottom-3">
-										<div class="d-flex flex-column gap-2">
+										<div class="d-flex flex-column gap-3">
+											<BulkAdd :saving="saving" :data="peerData" :availableIp="availableIp"></BulkAdd>
+											<template v-if="!peerData.bulkAdd">
+												<NotesInput :saving="saving" :data="peerData"></NotesInput>
+												<PrivatePublicKeyInput :saving="saving" :data="peerData"></PrivatePublicKeyInput>
+												<AllowedIPsInput :availableIp="availableIp" :saving="saving" :data="peerData"></AllowedIPsInput>
+											</template>
 											<DnsInput :saving="saving" :data="peerData"></DnsInput>
 											<EndpointAllowedIps :saving="saving" :data="peerData"></EndpointAllowedIps>
 											<div class="row gy-3">
 												<div class="col-sm" v-if="!peerData.bulkAdd">
 													<PresharedKeyInput :saving="saving" :data="peerData" :bulk="peerData.bulkAdd" :defaultEnabled="Boolean(dashboardStore.Configuration.Peers.peer_preshared_key_default)"></PresharedKeyInput>
 												</div>
-
 												<div class="col-sm">
 													<MtuInput :saving="saving" :data="peerData"></MtuInput>
 												</div>
@@ -151,21 +162,19 @@ watch(() => {
 												</div>
 											</div>
 										</div>
-										
 									</div>
 								</div>
 							</div>
-							
-							
 						</div>
-						<div class="d-flex mt-2">
-							<button class="ms-auto btn btn-dark btn-brand rounded-3 px-3 py-2 shadow"
+						<div class="d-flex gap-2 mt-2">
+							<button class="ms-auto btn btn-outline-secondary rounded-3" @click="emits('close')">Cancelar</button>
+							<button class="btn btn-primary rounded-3 px-3"
 							        :disabled="!allRequireFieldsFilled || saving"
 							        @click="peerCreate()"
 							>
-								<i class="bi bi-plus-circle-fill me-2" v-if="!saving"></i>
-								<LocaleText t="Adding..." v-if="saving"></LocaleText>
-								<LocaleText t="Add" v-else></LocaleText>
+								<span v-if="saving" class="spinner-border spinner-border-sm me-2"></span>
+								<i class="bi bi-plus-circle me-2" v-else></i>
+								{{ saving ? 'Agregando…' : (peerData.bulkAdd ? 'Agregar dispositivos' : 'Agregar dispositivo') }}
 							</button>
 						</div>
 					</div>

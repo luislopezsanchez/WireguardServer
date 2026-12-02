@@ -64,7 +64,7 @@ const show = () => {
 						</p>
 					</div>
 					<div class="ms-auto d-flex align-items-center gap-2">
-						<span class="badge rounded-pill text-bg-primary">{{ doneCount }} / 3</span>
+						<span class="small text-muted">{{ doneCount }} de 3 completados</span>
 						<button class="btn btn-sm btn-outline-secondary rounded-3" @click="hide()">
 							<LocaleText t="Hide guide"></LocaleText>
 						</button>
@@ -99,7 +99,7 @@ const show = () => {
 					</div>
 					<!-- Paso 2 -->
 					<div class="col-12 col-lg-4">
-						<div class="step h-100 p-3 rounded-3 border" :class="{'step-done': steps[1].done}">
+						<div class="step h-100 p-3 rounded-3 border" :class="{'step-done': steps[1].done, 'step-locked': !steps[0].done}">
 							<div class="d-flex align-items-center gap-2 mb-2">
 								<span class="step-num" :class="{done: steps[1].done}">
 									<i class="bi bi-check-lg" v-if="steps[1].done"></i><span v-else>2</span>
@@ -112,6 +112,7 @@ const show = () => {
 							<span class="small text-success" v-if="steps[1].done">
 								<i class="bi bi-check-circle-fill me-1"></i><LocaleText t="Done: you already have devices"></LocaleText>
 							</span>
+							<span v-else-if="!steps[0].done" class="small text-muted"><i class="bi bi-lock me-1"></i>Primero encendé la red</span>
 							<RouterLink v-else-if="targetConfig"
 							            :to="'/configuration/' + targetConfig.Name + '/peers?add=1'"
 							            class="btn btn-sm btn-primary rounded-3">
@@ -121,7 +122,7 @@ const show = () => {
 					</div>
 					<!-- Paso 3 -->
 					<div class="col-12 col-lg-4">
-						<div class="step h-100 p-3 rounded-3 border" :class="{'step-done': steps[2].done}">
+						<div class="step h-100 p-3 rounded-3 border" :class="{'step-done': steps[2].done, 'step-locked': !steps[1].done}">
 							<div class="d-flex align-items-center gap-2 mb-2">
 								<span class="step-num" :class="{done: steps[2].done}">
 									<i class="bi bi-check-lg" v-if="steps[2].done"></i><span v-else>3</span>
@@ -129,13 +130,19 @@ const show = () => {
 								<strong><LocaleText t="Connect the device"></LocaleText></strong>
 							</div>
 							<p class="small text-muted mb-2">
-								<LocaleText t="Install the WireGuard app on the device. Then open the device in this panel and scan its QR code (phone) or download its file (computer)."></LocaleText>
+								En la red, tocá <strong>Entregar acceso</strong> en el dispositivo: ahí está el código QR para el celular, el archivo para la computadora o un enlace para mandarle a la persona.
 							</p>
-							<div class="d-flex flex-wrap gap-2 small">
-								<a href="https://play.google.com/store/apps/details?id=com.wireguard.android" target="_blank" class="link-primary">Android</a>
-								<a href="https://apps.apple.com/app/wireguard/id1441195209" target="_blank" class="link-primary">iPhone</a>
-								<a href="https://www.wireguard.com/install/" target="_blank" class="link-primary">Windows / Mac / Linux</a>
+							<div class="d-flex flex-wrap gap-2 small mb-1" v-if="!steps[2].done">
+								<span class="text-muted">App WireGuard:</span>
+								<a href="https://play.google.com/store/apps/details?id=com.wireguard.android" target="_blank" class="badge rounded-pill text-bg-secondary text-decoration-none"><i class="bi bi-android2 me-1"></i>Android</a>
+								<a href="https://apps.apple.com/app/wireguard/id1441195209" target="_blank" class="badge rounded-pill text-bg-secondary text-decoration-none"><i class="bi bi-apple me-1"></i>iPhone</a>
+								<a href="https://www.wireguard.com/install/" target="_blank" class="badge rounded-pill text-bg-secondary text-decoration-none"><i class="bi bi-laptop me-1"></i>Windows / Mac / Linux</a>
 							</div>
+							<RouterLink v-if="steps[1].done && !steps[2].done && targetConfig"
+							            :to="'/configuration/' + targetConfig.Name + '/peers'"
+							            class="btn btn-sm btn-primary rounded-3 mt-2">
+								<i class="bi bi-send me-2"></i>Ir a «Entregar acceso»
+							</RouterLink>
 							<span class="small text-success d-block mt-2" v-if="steps[2].done">
 								<i class="bi bi-check-circle-fill me-1"></i><LocaleText t="Done: there is a device connected"></LocaleText>
 							</span>
@@ -160,5 +167,6 @@ const show = () => {
 	font-weight: 600; font-size: 0.9rem; flex-shrink: 0;
 }
 .step-num.done{ background: var(--bs-success); color: #fff; }
+.step-locked{ opacity: .55; }
 .step-done{ border-color: var(--bs-success-border-subtle) !important; background: var(--bs-success-bg-subtle); }
 </style>
