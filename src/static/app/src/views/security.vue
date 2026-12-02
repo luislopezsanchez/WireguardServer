@@ -180,7 +180,8 @@ onBeforeUnmount(() => clearInterval(timer))
 						</div>
 					</div>
 					<div class="small text-muted mt-3">
-						<i class="bi bi-telegram me-1"></i>Si configuraste Telegram en Ajustes, cada alerta también te llega ahí.
+						<i class="bi bi-telegram me-1"></i>Para recibir cada alerta en Telegram, configuralo en
+						<RouterLink to="/settings">Ajustes → Avisos por Telegram</RouterLink>.
 					</div>
 				</div>
 			</div>

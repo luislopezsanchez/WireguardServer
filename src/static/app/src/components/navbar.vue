@@ -4,13 +4,12 @@ import {DashboardConfigurationStore} from "@/stores/DashboardConfigurationStore.
 import {fetchGet} from "@/utilities/fetch.js";
 import LocaleText from "@/components/text/localeText.vue";
 import {GetLocale} from "@/utilities/locale.js";
-import HelpModal from "@/components/navbarComponents/helpModal.vue";
 import AgentModal from "@/components/navbarComponents/agentModal.vue";
-import QuickGuideModal from "@/components/navbarComponents/quickGuideModal.vue";
+import HelpCenter from "@/components/navbarComponents/helpCenter.vue";
 
 export default {
 	name: "navbar",
-	components: {HelpModal, LocaleText, AgentModal, QuickGuideModal},
+	components: {LocaleText, AgentModal, HelpCenter},
 	setup(){
 		const wireguardConfigurationsStore = WireguardConfigurationsStore();
 		const dashboardConfigurationStore = DashboardConfigurationStore();
@@ -203,13 +202,12 @@ export default {
 			</div>
 		</nav>
 		<Transition name="zoom">
-			<HelpModal v-if="this.openHelpModal" @close="openHelpModal = false;"></HelpModal>
 		</Transition>
 		<Transition name="slideIn">
 			<AgentModal v-if="this.openAgentModal" @close="openAgentModal = false"></AgentModal>
 		</Transition>
 		<Transition name="zoom">
-			<QuickGuideModal v-if="this.openGuideModal" @close="openGuideModal = false"></QuickGuideModal>
+			<HelpCenter v-if="this.openGuideModal" @close="openGuideModal = false"></HelpCenter>
 		</Transition>
 	</div>
 </template>

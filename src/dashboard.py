@@ -211,6 +211,17 @@ def _runBackup(keep: int):
     while len(backups) > keep:
         old = backups.pop(0)
         os.remove(os.path.join(backup_dir, old))
+    # Además, una copia por red con el formato del panel, para poder volver atrás
+    # desde «Restaurar copia» sin tocar archivos a mano.
+    for name in list(WireguardConfigurations.keys()):
+        try:
+            c = WireguardConfigurations[name]
+            c.backupConfigurationFile()
+            own = sorted(c.getBackups(), key=lambda b: b.get('backupDate', b.get('filename')))
+            while len(own) > keep:
+                c.deleteBackup(own.pop(0)['filename'])
+        except Exception as e:
+            app.logger.error(f"[Backup] {name}: {e}")
     return out_path
 
 
@@ -229,7 +240,8 @@ def backupBackgroundThread():
                     keep = int(DashboardConfig.GetConfig("Backup", "keep")[1] or "7")
                 except Exception:
                     keep = 7
-                path = _runBackup(max(keep, 1))
+                with app.app_context():
+                    path = _runBackup(max(keep, 1))
                 if path:
                     app.logger.info(f"[Backup] Created {path}")
                     TelegramNotifier.notify("Backup automático creado", Archivo=os.path.basename(path))
@@ -1835,6 +1847,33 @@ def API_Security_Locations():
     if not config or not peer:
         return ResponseObject(False, "Faltan datos")
     return ResponseObject(data=SecurityDetector.locations(config, peer))
+
+@app.post(f'{APP_PREFIX}/api/clients/setPassword')
+def API_Clients_SetPassword():
+    data = request.get_json() or {}
+    cid, pw = data.get('ClientID'), data.get('Password')
+    if not cid or not pw:
+        return ResponseObject(False, "Faltan datos")
+    status, msg = DashboardClients.ResetClientPassword(cid, pw, pw)
+    if not status:
+        es = {
+            "Password must be 8 characters or more": "La contraseña debe tener al menos 8 caracteres",
+            "Password must contain at least 1 lowercase character": "La contraseña debe tener al menos una minúscula",
+            "Password must contain at least 1 uppercase character": "La contraseña debe tener al menos una mayúscula",
+            "Password must contain at least 1 number": "La contraseña debe tener al menos un número",
+            "Client does not exist": "El usuario no existe",
+        }
+        if msg and msg.startswith("Password must contain at least 1 special"):
+            msg = "La contraseña debe tener al menos un símbolo (por ejemplo - . ! @ #)"
+        return ResponseObject(False, es.get(msg, msg))
+    return ResponseObject(True)
+
+@app.get(f'{APP_PREFIX}/api/telegram/test')
+def API_Telegram_Test():
+    if not TelegramNotifier.isEnabled():
+        return ResponseObject(False, "Los avisos de Telegram están desactivados o falta el token / chat ID")
+    ok = TelegramNotifier.notify("Mensaje de prueba", Resultado="Los avisos funcionan correctamente")
+    return ResponseObject(ok, None if ok else "Telegram rechazó el mensaje: revisá el token y el chat ID, y que le hayas escrito al bot")
 
 @app.get(f'{APP_PREFIX}/api/security/blocked')
 def API_Security_Blocked():

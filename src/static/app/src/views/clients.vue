@@ -77,7 +77,7 @@ const deleteSuccess = async () => {
 				<h2 class="mb-1">Portal de usuarios</h2>
 				<p class="text-muted mb-0">
 					Es una página aparte donde cada persona entra con <strong>su correo y contraseña</strong> y descarga
-					sólo los dispositivos que le asignaste. Es opcional: si preferís, podés entregar el acceso directamente
+					sólo la configuración de los dispositivos que le asignaste. Es opcional: si preferís, podés entregar el acceso directamente
 					desde cada dispositivo con <strong>Entregar acceso</strong> (QR, archivo o enlace).
 				</p>
 			</div>

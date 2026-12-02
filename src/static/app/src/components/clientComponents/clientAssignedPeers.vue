@@ -30,23 +30,23 @@ const availablePeerSearchString = ref("")
 		<div class="d-flex flex-column p-3 gap-3">
 			<div class="d-flex align-items-center">
 				<h6 class="mb-0">
-					<LocaleText t="Assigned Peers"></LocaleText>
+					Dispositivos asignados
 					<span class="text-bg-primary badge ms-2">
-						{{ Object.keys(clientAssignedPeers).length }} <LocaleText :t="Object.keys(clientAssignedPeers).length > 1 ? 'Configurations' : 'Configuration'"></LocaleText>
+						{{ Object.keys(clientAssignedPeers).length }} <template v-if="Object.keys(clientAssignedPeers).length === 1">red VPN</template><template v-else>redes VPN</template>
 					</span>
 					<span class="text-bg-info badge ms-2">
-						{{ Object.values(clientAssignedPeers).flat().length }} <LocaleText :t="Object.values(clientAssignedPeers).flat().length > 1 ? 'Peers' : 'Peer'"></LocaleText>
+						{{ Object.values(clientAssignedPeers).flat().length }} <template v-if="Object.values(clientAssignedPeers).flat().length === 1">dispositivo</template><template v-else>dispositivos</template>
 					</span>
 				</h6>
 				<button class="btn btn-sm bg-primary-subtle text-primary-emphasis rounded-3 ms-auto"
 						@click="manage = !manage">
 					<template v-if="!manage">
 						<i class="bi bi-list-check me-2"></i>
-						<LocaleText t="Manage"></LocaleText>
+						Asignar / quitar
 					</template>
 					<template v-else>
 						<i class="bi bi-check me-2"></i>
-						<LocaleText t="Done"></LocaleText>
+						Listo
 					</template>
 				</button>
 			</div>
@@ -58,7 +58,7 @@ const availablePeerSearchString = ref("")
 					v-for="(peers, configuration) in clientAssignedPeers">
 				</AvailablePeersGroup>
 				<h6 class="text-muted m-auto p-3" v-if="Object.keys(clientAssignedPeers).length === 0">
-					<LocaleText t="No peer assigned to this client"></LocaleText>
+					Este usuario todavía no tiene dispositivos asignados
 				</h6>
 			</div>
 		</div>
@@ -66,7 +66,7 @@ const availablePeerSearchString = ref("")
 			<div class="availablePeers border h-100 card rounded-3">
 				<div class="card-header sticky-top p-3">
 					<h6 class="mb-0 d-flex align-items-center">
-						<LocaleText t="Available Peers"></LocaleText>
+						Dispositivos disponibles
 					</h6>
 				</div>
 				<div class="card-body p-0 overflow-scroll">
@@ -80,7 +80,7 @@ const availablePeerSearchString = ref("")
 						v-for="(peers, configuration) in assignmentStore.allConfigurationsPeers">
 					</AvailablePeersGroup>
 					<h6 class="text-muted m-auto" v-if="Object.keys(assignmentStore.allConfigurationsPeers).length === 0">
-						<LocaleText t="No peer is available to assign"></LocaleText>
+						No hay dispositivos libres para asignar
 					</h6>
 				</div>
 				<div class="card-footer d-flex gap-2 p-3 align-items-center justify-content-end">

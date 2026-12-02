@@ -29,6 +29,22 @@ const getAssignedPeers = async () => {
 }
 const emits = defineEmits(['deleteSuccess'])
 
+const newPw = ref("")
+const pwSaving = ref(false)
+const genPw = () => {
+	const chars = "abcdefghjkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789"
+	let p = ""
+	for (let i = 0; i < 8; i++) p += chars[Math.floor(Math.random() * chars.length)]
+	newPw.value = p.slice(0, 4) + "-" + p.slice(4) + "7aK"
+}
+const setPassword = async () => {
+	pwSaving.value = true
+	await fetchPost('/api/clients/setPassword', {ClientID: client.value.ClientID, Password: newPw.value}, (res) => {
+		dashboardConfigurationStore.newMessage("WireguardServer", res.status ? "Contraseña cambiada. Pasásela a la persona." : (res.message || "No se pudo cambiar"), res.status ? "success" : "danger")
+		pwSaving.value = false
+	})
+}
+
 const clientProfile = reactive({
 	Name: undefined
 })
@@ -80,7 +96,7 @@ const deleteSuccess = async () => {
 					<LocaleText t="Back"></LocaleText></RouterLink>
 			</div>
 			<small class="text-muted">
-				<LocaleText t="Email"></LocaleText>
+				Correo electrónico
 			</small>
 			<h1>
 				{{ client.Email }}
@@ -115,8 +131,15 @@ const deleteSuccess = async () => {
 				@refresh="getAssignedPeers()"
 				:clientAssignedPeers="clientAssignedPeers"
 				:client="client"></ClientAssignedPeers>
-<!--			<ClientResetPassword-->
-<!--				:client="client" v-if="client.ClientGroup === 'Local'"></ClientResetPassword>-->
+			<div class="p-3 border-bottom" v-if="client.ClientGroup === 'Local'">
+				<h6 class="mb-1"><i class="bi bi-key me-2"></i>Cambiar contraseña</h6>
+				<small class="text-muted d-block mb-2">Si la persona olvidó su contraseña, poné una nueva y pasásela.</small>
+				<div class="input-group input-group-sm">
+					<input class="form-control rounded-start-3" type="text" v-model="newPw" placeholder="Contraseña nueva" autocomplete="off">
+					<button class="btn btn-outline-secondary" @click="genPw()" title="Generar una contraseña segura"><i class="bi bi-magic"></i></button>
+					<button class="btn btn-primary rounded-end-3" :disabled="!newPw || pwSaving" @click="setPassword()">Guardar</button>
+				</div>
+			</div>
 			<ClientDelete
 				@deleteSuccess="deleteSuccess()"
 				:client="client"></ClientDelete>
