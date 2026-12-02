@@ -65,11 +65,11 @@ export default {
 				        @click="this.execute()">
 					<Transition name="slide">
 							<span v-if="!this.tracing" class="d-block">
-								<i class="bi bi-person-walking me-2"></i>Trace!
+								<i class="bi bi-person-walking me-2"></i><LocaleText t="Trace!"></LocaleText>
 							</span>
 						<span v-else class="d-block">
 								<span class="spinner-border spinner-border-sm" aria-hidden="true"></span>
-								<span class="visually-hidden" role="status">Loading...</span>
+								<span class="visually-hidden" role="status"><LocaleText t="Loading..."></LocaleText></span>
 							</span>
 					</Transition>
 				</button>

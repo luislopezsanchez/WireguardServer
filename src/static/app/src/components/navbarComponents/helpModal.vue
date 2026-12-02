@@ -36,7 +36,7 @@ onMounted(() => {
 								<div>
 									<div class="d-flex align-items-center">
 										<h5 class="mb-0">
-											Discord Server
+											<LocaleText t="Discord Server"></LocaleText>
 										</h5>
 										<span class="badge rounded-pill text-bg-primary ms-2">
 											<span v-if="discordLoading" class="spinner-border spinner-border-sm" style="width: 0.7rem; height: 0.7rem">

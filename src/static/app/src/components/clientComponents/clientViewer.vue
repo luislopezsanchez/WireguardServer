@@ -77,7 +77,7 @@ const deleteSuccess = async () => {
 			<div class="mb-3 backLink">
 				<RouterLink to="/clients" class="text-body text-decoration-none">
 					<i class="bi bi-arrow-left me-2"></i>
-					Back</RouterLink>
+					<LocaleText t="Back"></LocaleText></RouterLink>
 			</div>
 			<small class="text-muted">
 				<LocaleText t="Email"></LocaleText>

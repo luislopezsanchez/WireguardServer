@@ -161,20 +161,20 @@ export default {
 								        class="btn btn-sm rounded-3 shadow-sm
 							 text-primary-emphasis bg-primary-subtle border-1 border-primary-subtle">
 									<i class="bi bi-chevron-down me-2"></i>
-									Show More
+									<LocaleText t="Show More"></LocaleText>
 								</button>
 								<button v-if="this.showLogAmount > 20"
 								        @click="this.showLogAmount = 20"
 								        class="btn btn-sm rounded-3 shadow-sm
 							 text-primary-emphasis bg-primary-subtle border-1 border-primary-subtle">
 									<i class="bi bi-chevron-up me-2"></i>
-									Collapse
+									<LocaleText t="Collapse"></LocaleText>
 								</button>
 							</div>
 						</div>
 						<div class="d-flex align-items-center flex-column" v-else>
 							<div class="spinner-border text-body" role="status">
-								<span class="visually-hidden">Loading...</span>
+								<span class="visually-hidden"><LocaleText t="Loading..."></LocaleText></span>
 							</div>
 						</div>
 					</div>

@@ -33,6 +33,11 @@ const data = computed(() => {
 
 <template>
 	<div class="row text-body g-3 mb-5">
+		<div class="col-12 pb-0">
+			<small class="text-muted text-uppercase fw-semibold" style="letter-spacing: .05em">
+				<i class="bi bi-hdd-network me-1"></i><LocaleText t="Server status"></LocaleText>
+			</small>
+		</div>
 		<div class="col-md-6 col-sm-12 col-xl-3">
 			<div class="d-flex align-items-center">
 				<h6 class="text-muted">
@@ -114,7 +119,7 @@ const data = computed(() => {
 				</h6>
 			</div>
 			<div class="progress" role="progressbar" style="height: 6px">
-				<div class="progress-bar bg-warning" :style="{width: `$ data?.Memory.SwapMemory.percent}%` }"></div>
+				<div class="progress-bar bg-warning" :style="{width: `${data?.Memory.SwapMemory.percent}%` }"></div>
 			</div>
 		</div>
 	</div>

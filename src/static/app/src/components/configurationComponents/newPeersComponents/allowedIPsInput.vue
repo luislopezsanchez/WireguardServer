@@ -154,7 +154,7 @@ export default {
 						</div>
 						<hr class="my-2">
 						<div class="px-3 overflow-x-scroll d-flex overflow-x-scroll overflow-y-hidden align-items-center gap-2">
-							<small class="text-muted">Subnet</small>
+							<small class="text-muted"><LocaleText t="Subnet"></LocaleText></small>
 							<button 
 								v-for="key in Object.keys(this.availableIp)"
 								:key="key"

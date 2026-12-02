@@ -79,7 +79,7 @@ const copy = async () => {
 								:class="{'d-none': loading}"
 								:value="configurationFile"></textarea>
 							<div class="spinner-border m-auto" role="status" v-if="loading">
-								<span class="visually-hidden">Loading...</span>
+								<span class="visually-hidden"><LocaleText t="Loading..."></LocaleText></span>
 							</div>
 						</div>
 						<div class="d-flex">

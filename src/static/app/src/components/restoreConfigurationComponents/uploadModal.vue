@@ -140,7 +140,7 @@ const uploadReady = computed(() => {
 								:disabled="!uploadReady"
 								class="btn btn-dark btn-brand rounded-3 px-3 py-2 shadow ms-auto">
 								<i class="bi bi-upload me-2"></i>
-								Upload
+								<LocaleText t="Upload"></LocaleText>
 							</button>
 						</div>
 					</div>

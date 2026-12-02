@@ -6,10 +6,11 @@ import LocaleText from "@/components/text/localeText.vue";
 import {GetLocale} from "@/utilities/locale.js";
 import HelpModal from "@/components/navbarComponents/helpModal.vue";
 import AgentModal from "@/components/navbarComponents/agentModal.vue";
+import QuickGuideModal from "@/components/navbarComponents/quickGuideModal.vue";
 
 export default {
 	name: "navbar",
-	components: {HelpModal, LocaleText, AgentModal},
+	components: {HelpModal, LocaleText, AgentModal, QuickGuideModal},
 	setup(){
 		const wireguardConfigurationsStore = WireguardConfigurationsStore();
 		const dashboardConfigurationStore = DashboardConfigurationStore();
@@ -22,6 +23,7 @@ export default {
 			updateUrl: "",
 			openHelpModal: false,
 			openAgentModal: false,
+			openGuideModal: false,
 		}
 	},
 	computed: {
@@ -98,7 +100,7 @@ export default {
 						</RouterLink>
 					</li>
 					<li class="nav-item">
-						<a class="nav-link rounded-3" role="button" @click="openAgentModal = true">
+						<a class="nav-link rounded-3" role="button" @click="openGuideModal = true">
 							<i class="bi bi-question-circle me-2"></i>
 							<LocaleText t="Help"></LocaleText>
 						</a>
@@ -125,15 +127,18 @@ export default {
 				<ul class="nav flex-column px-2 gap-1">
 					<li class="nav-item">
 						<RouterLink to="/system_status" class="nav-link rounded-3" active-class="active">
+							<i class="bi bi-speedometer2 me-2"></i>
 							<LocaleText t="System Status"></LocaleText>
 						</RouterLink>
 					</li>
 					<li class="nav-item">
 						<RouterLink to="/ping" class="nav-link rounded-3" active-class="active">
+							<i class="bi bi-broadcast me-2"></i>
 							<LocaleText t="Ping"></LocaleText>
 						</RouterLink></li>
 					<li class="nav-item">
 						<RouterLink to="/traceroute" class="nav-link rounded-3" active-class="active">
+							<i class="bi bi-signpost-split me-2"></i>
 							<LocaleText t="Traceroute"></LocaleText>
 						</RouterLink>
 					</li>
@@ -168,6 +173,9 @@ export default {
 		</Transition>
 		<Transition name="slideIn">
 			<AgentModal v-if="this.openAgentModal" @close="openAgentModal = false"></AgentModal>
+		</Transition>
+		<Transition name="zoom">
+			<QuickGuideModal v-if="this.openGuideModal" @close="openGuideModal = false"></QuickGuideModal>
 		</Transition>
 	</div>
 </template>

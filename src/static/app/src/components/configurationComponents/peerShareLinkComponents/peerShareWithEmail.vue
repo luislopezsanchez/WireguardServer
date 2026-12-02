@@ -49,7 +49,7 @@ watch(livePreview, () => {
 	<div v-if="emailIsReady">
 		<div class="d-flex mb-3 align-items-center">
 			<a role="button" class="d-flex text-decoration-none text-body text-muted" @click="emits('hide')">
-				<i class="bi bi-chevron-left me-2"></i> Back
+				<i class="bi bi-chevron-left me-2"></i> <LocaleText t="Back"></LocaleText>
 			</a>
 			<h6 class="mb-0 ms-auto">
 				<LocaleText t="Share with Email"></LocaleText>

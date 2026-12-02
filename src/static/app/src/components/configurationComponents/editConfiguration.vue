@@ -140,7 +140,7 @@ const deleteConfigurationModal = ref(false)
 												       v-model="editPrivateKey"
 												>
 												<label class="form-check-label" for="editPrivateKeySwitch">
-													<small>Edit</small>
+													<small><LocaleText t="Edit"></LocaleText></small>
 												</label>
 											</div>
 										</div>

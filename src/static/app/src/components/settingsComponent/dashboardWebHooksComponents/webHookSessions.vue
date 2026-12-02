@@ -57,7 +57,7 @@ onBeforeUnmount(() => {
 	</div>
 	<div v-else class="p-3">
 		<div class="bg-body-tertiary p-3 w-100 d-flex rounded-3" >
-			<h6 class="mb-0 m-auto">No Sessions</h6>
+			<h6 class="mb-0 m-auto"><LocaleText t="No Sessions"></LocaleText></h6>
 		</div>
  	</div>
 </template>

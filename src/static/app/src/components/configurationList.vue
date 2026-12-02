@@ -3,11 +3,12 @@ import {WireguardConfigurationsStore} from "@/stores/WireguardConfigurationsStor
 import ConfigurationCard from "@/components/configurationListComponents/configurationCard.vue";
 import LocaleText from "@/components/text/localeText.vue";
 import SystemStatus from "@/components/systemStatusComponents/systemStatusWidget.vue";
+import GettingStarted from "@/components/configurationListComponents/gettingStarted.vue";
 import {GetLocale} from "@/utilities/locale.js";
 
 export default {
 	name: "configurationList",
-	components: {SystemStatus, LocaleText, ConfigurationCard},
+	components: {SystemStatus, LocaleText, ConfigurationCard, GettingStarted},
 	async setup(){
 		const wireguardConfigurationsStore = WireguardConfigurationsStore();
 		return {wireguardConfigurationsStore}
@@ -35,6 +36,7 @@ export default {
 		}
 	},
 	methods: {
+		GetLocale,
 		dotNotation(object, dotNotation){
 			let result = dotNotation.split('.').reduce((o, key) => o && o[key], object)
 			if (typeof result === "string"){
@@ -63,20 +65,26 @@ export default {
 	<div class="mt-md-5 mt-3">
 		<div class="container-fluid">
 			<SystemStatus></SystemStatus>
-			<div class="d-flex mb-4 configurationListTitle align-items-md-center gap-2 flex-column flex-md-row">
+			<GettingStarted></GettingStarted>
+			<div class="d-flex mb-2 configurationListTitle align-items-md-center gap-2 flex-column flex-md-row">
 				<h2 class="text-body d-flex mb-0">
 					<LocaleText t="WireGuard Configurations"></LocaleText>
 				</h2>
 				<RouterLink to="/new_configuration"
+				            :title="GetLocale('Create another VPN network (another WireGuard server with its own port and IP range)')"
 				            class="ms-md-auto py-2 text-decoration-none btn text-primary-emphasis bg-primary-subtle rounded-3 border-1 border-primary-subtle">
 					<i class="bi bi-plus-circle me-2"></i><LocaleText t="Configuration"></LocaleText>
 				</RouterLink>
 				<RouterLink to="/restore_configuration"
+				            :title="GetLocale('Bring back a VPN network from a saved backup copy')"
 				            class="py-2 text-decoration-none btn text-primary-emphasis bg-primary-subtle rounded-3 border-1 border-primary-subtle">
 					<i class="bi bi-clock-history me-2"></i><LocaleText t="Restore"></LocaleText>
 				</RouterLink>
 				
 			</div>
+			<p class="text-muted mb-4">
+				<LocaleText t="Each VPN network is a WireGuard server. Inside it you add the devices (phones, computers) that will connect. Click a network to manage its devices."></LocaleText>
+			</p>
 			<Transition name="fade">
 				<div class="text-body filter mb-3 d-flex gap-2 flex-column flex-md-row" v-if="this.wireguardConfigurationsStore.ConfigurationLoaded">
 					<div class="d-flex align-items-center gap-3 align-items-center mb-3 mb-md-0">
@@ -119,6 +127,7 @@ export default {
 						</label>
 						<input class="form-control form-control-sm rounded-3"
 						       v-model="this.searchKey"
+						       :placeholder="GetLocale('Search network by name or key')"
 						       id="configurationSearch">
 					</div>
 				</div>

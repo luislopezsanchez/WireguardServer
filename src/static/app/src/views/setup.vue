@@ -113,7 +113,7 @@ export default {
 <!--						<input class="form-check-input" type="checkbox" role="switch" id="enable_totp" -->
 <!--						       v-model="this.setup.enable_totp">-->
 <!--						<label class="form-check-label" -->
-<!--						       for="enable_totp">Enable 2 Factor Authentication? <strong>Strongly recommended</strong></label>-->
+<!--						       for="enable_totp">Enable 2 Factor Authentication? <strong><LocaleText t="Strongly recommended"></LocaleText></strong></label>-->
 <!--					</div>-->
 <!--					<Suspense>-->
 <!--						<Transition name="fade">-->
@@ -131,7 +131,7 @@ export default {
 						<span class="d-flex align-items-center w-100" v-else>
 							<LocaleText t="Saving..."></LocaleText>
 							<span class="spinner-border ms-auto spinner-border-sm" role="status">
-							  <span class="visually-hidden">Loading...</span>
+							  <span class="visually-hidden"><LocaleText t="Loading..."></LocaleText></span>
 							</span></span>
 					</button>
 				</div>

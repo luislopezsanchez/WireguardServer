@@ -89,7 +89,7 @@ const deleteRecord = async (key) => {
 		<div class="card-body">
 			<div class="row gy-2">
 				<div class="col-sm">
-					<small class="text-muted fw-bold">Peer Traffic Tracking</small>
+					<small class="text-muted fw-bold"><LocaleText t="Peer Traffic Tracking"></LocaleText></small>
 					<div class="form-check form-switch">
 						<input class="form-check-input" type="checkbox"
 							   :disabled="toggling"
@@ -113,7 +113,7 @@ const deleteRecord = async (key) => {
 								<LocaleText :t="downloading === 'TrafficTrackingTable' ? 'Downloading...':'Download'"></LocaleText>
 							</button>
 							<button class="btn btn-sm bg-danger-subtle text-danger-emphasis rounded-3" @click="confirmDelete = 'TrafficTrackingTable'">
-								<i class="bi bi-trash me-2 "></i>Delete
+								<i class="bi bi-trash me-2 "></i><LocaleText t="Delete"></LocaleText>
 							</button>
 						</div>
 						<div class="ms-md-auto d-flex gap-2 align-items-center" v-else-if="confirmDelete === 'TrafficTrackingTable'">
@@ -134,7 +134,7 @@ const deleteRecord = async (key) => {
 					</div>
 				</div>
 				<div class="col-sm">
-					<small class="text-muted fw-bold">Peer Historical Endpoint Tracking</small>
+					<small class="text-muted fw-bold"><LocaleText t="Peer Historical Endpoint Tracking"></LocaleText></small>
 					<div class="form-check form-switch">
 						<input class="form-check-input"
 							   :disabled="toggling"
@@ -160,7 +160,7 @@ const deleteRecord = async (key) => {
 								<LocaleText :t="downloading === 'HistoricalTrackingTable' ? 'Downloading...':'Download'"></LocaleText>
 							</button>
 							<button class="btn btn-sm bg-danger-subtle text-danger-emphasis rounded-3" @click="confirmDelete = 'HistoricalTrackingTable'">
-								<i class="bi bi-trash me-2 "></i>Delete
+								<i class="bi bi-trash me-2 "></i><LocaleText t="Delete"></LocaleText>
 							</button>
 						</div>
 						<div class="ms-md-auto d-flex gap-2 align-items-center" v-else-if="confirmDelete === 'HistoricalTrackingTable'">

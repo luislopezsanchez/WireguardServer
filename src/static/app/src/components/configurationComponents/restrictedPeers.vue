@@ -1,6 +1,8 @@
 <script>
+import LocaleText from "@/components/text/localeText.vue";
 export default {
-	name: "restrictedPeers"
+	name: "restrictedPeers",
+	components: {LocaleText}
 }
 </script>
 
@@ -11,7 +13,7 @@ export default {
 			<h3 class="mb-0 text-body">
 				<i class="bi bi-chevron-left"></i>
 			</h3>
-			<h3 class="text-body mb-0">Restricted Peers</h3>
+			<h3 class="text-body mb-0"><LocaleText t="Restricted Peers"></LocaleText></h3>
 		</RouterLink>
 
 	</div>

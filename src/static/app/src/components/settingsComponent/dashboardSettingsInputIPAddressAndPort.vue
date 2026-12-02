@@ -2,9 +2,11 @@
 import {DashboardConfigurationStore} from "@/stores/DashboardConfigurationStore.js";
 import {v4} from "uuid";
 import {fetchPost} from "@/utilities/fetch.js";
+import LocaleText from "@/components/text/localeText.vue";
 
 export default {
 	name: "dashboardSettingsInputIPAddressAndPort",
+	components: {LocaleText},
 	props:{
 		// targetData: String,
 		// title: String,
@@ -64,7 +66,7 @@ export default {
 		<div class="row">
 			<div class="form-group mb-2 col-sm">
 				<label :for="'app_ip_' + this.uuid" class="text-muted mb-1">
-					<strong><small>Dashboard IP Address</small></strong>
+					<strong><small><LocaleText t="Dashboard IP Address"></LocaleText></small></strong>
 				</label>
 				<input type="text" class="form-control mb-2" :id="'app_ip_' + this.uuid" v-model="this.app_ip">
 				<div class="px-2 py-1 text-warning-emphasis bg-warning-subtle border border-warning-subtle rounded-2 d-inline-block">
@@ -74,7 +76,7 @@ export default {
 			</div>
 			<div class="form-group col-sm">
 				<label :for="'app_port_' + this.uuid" class="text-muted mb-1">
-					<strong><small>Dashboard Port</small></strong>
+					<strong><small><LocaleText t="Dashboard Port"></LocaleText></small></strong>
 				</label>
 				<input type="text" class="form-control mb-2" :id="'app_port_' + this.uuid" v-model="this.app_port">
 			</div>

@@ -87,7 +87,7 @@ export default {
 								<LocaleText t="Scan with AmneziaVPN App" class="text-muted"></LocaleText>
 							</div>
 							<div class="spinner-border m-auto" role="status" v-if="loading">
-								<span class="visually-hidden">Loading...</span>
+								<span class="visually-hidden"><LocaleText t="Loading..."></LocaleText></span>
 							</div>
 						</div>
 					</div>

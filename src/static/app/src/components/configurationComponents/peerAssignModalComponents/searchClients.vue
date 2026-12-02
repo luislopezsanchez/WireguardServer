@@ -43,7 +43,7 @@ const emits = defineEmits(['assign'])
 		       v-model="searchString" type="email">
 		<div class="w-100 rounded-3 d-flex flex-column gap-2 ">
 			<div>
-				<small class="text-muted">Groups</small>
+				<small class="text-muted"><LocaleText t="Groups"></LocaleText></small>
 				<div class="mt-1">
 					<button
 						:class="{'active': !selectedGroup}"

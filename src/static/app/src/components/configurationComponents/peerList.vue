@@ -246,6 +246,15 @@ watch(() => route.query.id, (newValue) => {
 }, {
 	immediate: true
 })
+
+// Abrir directamente el formulario de "Agregar dispositivo" con ?add=1
+watch(() => route.query.add, (v) => {
+	if (v === '1' || v === 'true'){
+		configurationModals.value.peerNew.modalOpen = true
+	}
+}, {
+	immediate: true
+})
 </script>
 
 <template>
@@ -291,7 +300,7 @@ watch(() => route.query.id, (newValue) => {
 					@click="configurationModals.peerNew.modalOpen = true"
 					class="titleBtn py-2 text-decoration-none btn text-primary-emphasis bg-primary-subtle rounded-3 border-1 border-primary-subtle ">
 					<i class="bi bi-plus-circle me-2"></i>
-					<LocaleText t="Peer"></LocaleText>
+					<LocaleText t="Add Device"></LocaleText>
 				</a>
 				<button class="titleBtn py-2 text-decoration-none btn text-primary-emphasis bg-primary-subtle rounded-3 border-1 border-primary-subtle "
 				        @click="configurationModals.editConfiguration.modalOpen = true"

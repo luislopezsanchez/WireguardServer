@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import {ref} from "vue";
+import LocaleText from "@/components/text/localeText.vue";
 import { fetchPost } from "@/utilities/fetch.js"
 
 const props = defineProps(['configuration'])
@@ -40,7 +41,7 @@ const toggleStatus = () => {
 	<div class="d-flex gap-1 flex-column">
 		<label for="configurationDescription">
 			<small style="white-space: nowrap" class="text-muted">
-				<i class="bi bi-pencil-fill me-2"></i>Notes
+				<i class="bi bi-pencil-fill me-2"></i><LocaleText t="Notes"></LocaleText>
 			</small>
 		</label>
 		<input type="text"
