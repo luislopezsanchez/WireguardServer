@@ -26,6 +26,9 @@ const signIn = async (e) => {
 	if (!data.status){
 		store.newNotification(data.message, "danger")
 		loading.value = false;
+	}else if (data.data && data.data.TotpRequired === false){
+		store.clientProfile = data.data
+		router.push('/')
 	}else{
 		emits("totpToken", data.message)
 	}
@@ -35,7 +38,7 @@ const formFilled = computed(() => {
 	return Object.values(formData).find(x => !x) === undefined
 })
 
-// const router = useRouter()
+const router = useRouter()
 const route = useRoute()
 if (route.query.Email){
 	formData.Email = route.query.Email

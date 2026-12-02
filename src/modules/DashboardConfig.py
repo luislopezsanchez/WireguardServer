@@ -85,7 +85,8 @@ class DashboardConfig:
             },
             "Clients": {
                 "enable": "true",
-                "sign_up": "true"
+                "sign_up": "false",
+                "totp_required": "false"
             },
             "WireGuardConfiguration": {
                 "autostart": "",

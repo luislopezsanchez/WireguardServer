@@ -93,6 +93,18 @@ def createClientBlueprint(wireguardConfigurations: dict[WireguardConfiguration],
             session['Email'] = data.get('Email')
             session['Role'] = 'client'
             session['TotpVerified'] = False
+            # 2FA del portal opcional: si el administrador no la exige, se entra directo
+            if not dashboardConfig.GetConfig("Clients", "totp_required")[1]:
+                session['TotpVerified'] = True
+                try:
+                    dashboardClients.DashboardClientsTOTP.RevokeToken(msg)
+                except Exception:
+                    pass
+                return ResponseObject(True, data={
+                    "TotpRequired": False,
+                    "Email": session.get('Email'),
+                    "Profile": dashboardClients.GetClientProfile(session.get("ClientID"))
+                })
         return ResponseObject(status, msg)
 
     @client.post(f'{prefix}/api/resetPassword/generateResetToken')

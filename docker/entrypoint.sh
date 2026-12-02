@@ -177,10 +177,10 @@ set_envvars() {
   set_ini Peers peer_global_dns "${global_dns}"
 
   if [ -z "${public_ip}" ]; then
-    public_ip=$(curl -s https://ifconfig.me)
+    public_ip=$(curl -s --max-time 10 https://ifconfig.me)
     if [ -z "${public_ip}" ]; then
         echo "Using fallback public IP resolution website"
-        public_ip=$(curl -s https://api.ipify.org)
+        public_ip=$(curl -s --max-time 10 https://api.ipify.org)
     fi
     if [ -z "${public_ip}" ]; then
         echo "Failed to resolve publicly. Using private address."
